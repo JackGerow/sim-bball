@@ -19,29 +19,29 @@
     "pace": 99.7
   },
   "sims": 10000,
-  "home_win_prob": 0.3521,
+  "home_win_prob": 0.2961,
   "mean_score": [
-    114.2,
-    107.9
+    115.8,
+    106.9
   ],
   "median_score": [
-    114,
-    108
+    116,
+    107
   ],
   "p10_score": [
-    98,
-    92
+    100,
+    91
   ],
   "p90_score": [
-    130,
-    124
+    132,
+    123
   ],
   "selected_score": [
-    114,
-    106
+    123,
+    107
   ],
-  "selected_seed": 530471861,
-  "mode_count": 17,
+  "selected_seed": 538962897,
+  "mode_count": 19,
   "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
   "video": "output\\2026-11-28\\ORL_at_WAS\\simulation.mp4"
 }
