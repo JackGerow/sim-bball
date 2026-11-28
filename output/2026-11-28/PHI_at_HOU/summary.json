@@ -1,0 +1,47 @@
+{
+  "game_id": "22600301",
+  "tip_est": "2026-11-28 20:30:00",
+  "arena": "Toyota Center, Houston",
+  "away": {
+    "abbrev": "PHI",
+    "city": "Philadelphia",
+    "name": "76ers",
+    "ortg": 116.5,
+    "drtg": 114.8,
+    "pace": 99.9
+  },
+  "home": {
+    "abbrev": "HOU",
+    "city": "Houston",
+    "name": "Rockets",
+    "ortg": 118.0,
+    "drtg": 112.1,
+    "pace": 99.2
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5141,
+  "mean_score": [
+    114.6,
+    115.1
+  ],
+  "median_score": [
+    114,
+    115
+  ],
+  "p10_score": [
+    99,
+    100
+  ],
+  "p90_score": [
+    131,
+    131
+  ],
+  "selected_score": [
+    118,
+    116
+  ],
+  "selected_seed": 1311996572,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-28\\PHI_at_HOU\\simulation.mp4"
+}

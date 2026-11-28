@@ -1,0 +1,47 @@
+{
+  "game_id": "22600299",
+  "tip_est": "2026-11-28 20:00:00",
+  "arena": "United Center, Chicago",
+  "away": {
+    "abbrev": "IND",
+    "city": "Indiana",
+    "name": "Pacers",
+    "ortg": 111.1,
+    "drtg": 113.0,
+    "pace": 101.7
+  },
+  "home": {
+    "abbrev": "CHI",
+    "city": "Chicago",
+    "name": "Bulls",
+    "ortg": 113.5,
+    "drtg": 114.1,
+    "pace": 103.2
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5068,
+  "mean_score": [
+    118.6,
+    119.1
+  ],
+  "median_score": [
+    119,
+    119
+  ],
+  "p10_score": [
+    103,
+    103
+  ],
+  "p90_score": [
+    135,
+    136
+  ],
+  "selected_score": [
+    117,
+    113
+  ],
+  "selected_seed": 574742942,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-28\\IND_at_CHI\\simulation.mp4"
+}

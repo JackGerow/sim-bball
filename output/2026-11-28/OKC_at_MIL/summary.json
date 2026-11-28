@@ -1,0 +1,47 @@
+{
+  "game_id": "22600300",
+  "tip_est": "2026-11-28 20:00:00",
+  "arena": "Fiserv Forum, Milwaukee",
+  "away": {
+    "abbrev": "OKC",
+    "city": "Oklahoma City",
+    "name": "Thunder",
+    "ortg": 112.2,
+    "drtg": 111.9,
+    "pace": 105.6
+  },
+  "home": {
+    "abbrev": "MIL",
+    "city": "Milwaukee",
+    "name": "Bucks",
+    "ortg": 109.3,
+    "drtg": 115.7,
+    "pace": 101.1
+  },
+  "sims": 10000,
+  "home_win_prob": 0.3754,
+  "mean_score": [
+    121.4,
+    115.9
+  ],
+  "median_score": [
+    121,
+    116
+  ],
+  "p10_score": [
+    105,
+    99
+  ],
+  "p90_score": [
+    137,
+    133
+  ],
+  "selected_score": [
+    118,
+    112
+  ],
+  "selected_seed": 507759039,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-28\\OKC_at_MIL\\simulation.mp4"
+}
