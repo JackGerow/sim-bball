@@ -1,0 +1,47 @@
+{
+  "game_id": "22600302",
+  "tip_est": "2026-11-29 16:00:00",
+  "arena": "FedExForum, Memphis",
+  "away": {
+    "abbrev": "LAL",
+    "city": "Los Angeles",
+    "name": "Lakers",
+    "ortg": 113.3,
+    "drtg": 109.0,
+    "pace": 100.1
+  },
+  "home": {
+    "abbrev": "MEM",
+    "city": "Memphis",
+    "name": "Grizzlies",
+    "ortg": 116.6,
+    "drtg": 111.0,
+    "pace": 100.5
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4619,
+  "mean_score": [
+    113.4,
+    112.0
+  ],
+  "median_score": [
+    113,
+    112
+  ],
+  "p10_score": [
+    98,
+    96
+  ],
+  "p90_score": [
+    129,
+    128
+  ],
+  "selected_score": [
+    111,
+    115
+  ],
+  "selected_seed": 221392697,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-29\\LAL_at_MEM\\simulation.mp4"
+}

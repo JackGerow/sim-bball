@@ -1,0 +1,47 @@
+{
+  "game_id": "22600311",
+  "tip_est": "2026-11-29 21:00:00",
+  "arena": "Golden 1 Center, Sacramento",
+  "away": {
+    "abbrev": "MIN",
+    "city": "Minnesota",
+    "name": "Timberwolves",
+    "ortg": 112.8,
+    "drtg": 106.1,
+    "pace": 100.9
+  },
+  "home": {
+    "abbrev": "SAC",
+    "city": "Sacramento",
+    "name": "Kings",
+    "ortg": 107.5,
+    "drtg": 116.9,
+    "pace": 100.3
+  },
+  "sims": 10000,
+  "home_win_prob": 0.2546,
+  "mean_score": [
+    119.4,
+    108.4
+  ],
+  "median_score": [
+    119,
+    108
+  ],
+  "p10_score": [
+    104,
+    93
+  ],
+  "p90_score": [
+    135,
+    124
+  ],
+  "selected_score": [
+    123,
+    110
+  ],
+  "selected_seed": 89463074,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-29\\MIN_at_SAC\\simulation.mp4"
+}

@@ -1,0 +1,47 @@
+{
+  "game_id": "22600310",
+  "tip_est": "2026-11-29 20:30:00",
+  "arena": "Chase Center, San Francisco",
+  "away": {
+    "abbrev": "LAC",
+    "city": "LA",
+    "name": "Clippers",
+    "ortg": 109.0,
+    "drtg": 114.4,
+    "pace": 99.9
+  },
+  "home": {
+    "abbrev": "GSW",
+    "city": "Golden State",
+    "name": "Warriors",
+    "ortg": 108.7,
+    "drtg": 111.6,
+    "pace": 99.6
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5505,
+  "mean_score": [
+    111.7,
+    113.7
+  ],
+  "median_score": [
+    112,
+    114
+  ],
+  "p10_score": [
+    96,
+    98
+  ],
+  "p90_score": [
+    127,
+    130
+  ],
+  "selected_score": [
+    109,
+    113
+  ],
+  "selected_seed": 1169106080,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-29\\LAC_at_GSW\\simulation.mp4"
+}

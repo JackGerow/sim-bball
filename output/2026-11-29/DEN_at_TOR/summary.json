@@ -1,0 +1,47 @@
+{
+  "game_id": "22600308",
+  "tip_est": "2026-11-29 18:00:00",
+  "arena": "Scotiabank Arena, Toronto",
+  "away": {
+    "abbrev": "DEN",
+    "city": "Denver",
+    "name": "Nuggets",
+    "ortg": 114.6,
+    "drtg": 113.4,
+    "pace": 100.7
+  },
+  "home": {
+    "abbrev": "TOR",
+    "city": "Toronto",
+    "name": "Raptors",
+    "ortg": 112.9,
+    "drtg": 113.0,
+    "pace": 99.4
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5634,
+  "mean_score": [
+    114.6,
+    117.4
+  ],
+  "median_score": [
+    114,
+    117
+  ],
+  "p10_score": [
+    99,
+    102
+  ],
+  "p90_score": [
+    131,
+    133
+  ],
+  "selected_score": [
+    110,
+    121
+  ],
+  "selected_seed": 513482096,
+  "mode_count": 25,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-29\\DEN_at_TOR\\simulation.mp4"
+}

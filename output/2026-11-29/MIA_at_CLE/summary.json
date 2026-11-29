@@ -1,0 +1,47 @@
+{
+  "game_id": "22600305",
+  "tip_est": "2026-11-29 15:30:00",
+  "arena": "Rocket Arena, Cleveland",
+  "away": {
+    "abbrev": "MIA",
+    "city": "Miami",
+    "name": "Heat",
+    "ortg": 114.8,
+    "drtg": 113.1,
+    "pace": 102.4
+  },
+  "home": {
+    "abbrev": "CLE",
+    "city": "Cleveland",
+    "name": "Cavaliers",
+    "ortg": 114.2,
+    "drtg": 116.0,
+    "pace": 103.3
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4764,
+  "mean_score": [
+    121.0,
+    119.8
+  ],
+  "median_score": [
+    121,
+    120
+  ],
+  "p10_score": [
+    105,
+    103
+  ],
+  "p90_score": [
+    137,
+    136
+  ],
+  "selected_score": [
+    122,
+    118
+  ],
+  "selected_seed": 1839116647,
+  "mode_count": 21,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-29\\MIA_at_CLE\\simulation.mp4"
+}

@@ -1,0 +1,47 @@
+{
+  "game_id": "22600307",
+  "tip_est": "2026-11-29 18:00:00",
+  "arena": "Madison Square Garden, New York",
+  "away": {
+    "abbrev": "ATL",
+    "city": "Atlanta",
+    "name": "Hawks",
+    "ortg": 108.8,
+    "drtg": 107.0,
+    "pace": 105.3
+  },
+  "home": {
+    "abbrev": "NYK",
+    "city": "New York",
+    "name": "Knicks",
+    "ortg": 112.3,
+    "drtg": 107.2,
+    "pace": 97.7
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4456,
+  "mean_score": [
+    112.5,
+    110.1
+  ],
+  "median_score": [
+    112,
+    110
+  ],
+  "p10_score": [
+    96,
+    94
+  ],
+  "p90_score": [
+    129,
+    126
+  ],
+  "selected_score": [
+    113,
+    109
+  ],
+  "selected_seed": 2059125562,
+  "mode_count": 20,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-29\\ATL_at_NYK\\simulation.mp4"
+}

@@ -1,0 +1,47 @@
+{
+  "game_id": "22600303",
+  "tip_est": "2026-11-29 16:00:00",
+  "arena": "Frost Bank Center, San Antonio",
+  "away": {
+    "abbrev": "BOS",
+    "city": "Boston",
+    "name": "Celtics",
+    "ortg": 110.1,
+    "drtg": 105.6,
+    "pace": 98.7
+  },
+  "home": {
+    "abbrev": "SAN",
+    "city": "San Antonio",
+    "name": "Spurs",
+    "ortg": 113.9,
+    "drtg": 106.7,
+    "pace": 100.1
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4424,
+  "mean_score": [
+    111.0,
+    108.3
+  ],
+  "median_score": [
+    111,
+    108
+  ],
+  "p10_score": [
+    95,
+    93
+  ],
+  "p90_score": [
+    127,
+    124
+  ],
+  "selected_score": [
+    106,
+    111
+  ],
+  "selected_seed": 450614233,
+  "mode_count": 21,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-29\\BOS_at_SAN\\simulation.mp4"
+}

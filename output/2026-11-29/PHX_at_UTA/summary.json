@@ -1,0 +1,47 @@
+{
+  "game_id": "22600304",
+  "tip_est": "2026-11-29 17:00:00",
+  "arena": "Delta Center, Salt Lake City",
+  "away": {
+    "abbrev": "PHX",
+    "city": "Phoenix",
+    "name": "Suns",
+    "ortg": 113.0,
+    "drtg": 111.7,
+    "pace": 101.7
+  },
+  "home": {
+    "abbrev": "UTA",
+    "city": "Utah",
+    "name": "Jazz",
+    "ortg": 108.3,
+    "drtg": 112.7,
+    "pace": 100.0
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4346,
+  "mean_score": [
+    115.5,
+    112.6
+  ],
+  "median_score": [
+    115,
+    113
+  ],
+  "p10_score": [
+    100,
+    96
+  ],
+  "p90_score": [
+    132,
+    129
+  ],
+  "selected_score": [
+    116,
+    114
+  ],
+  "selected_seed": 991022769,
+  "mode_count": 20,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-29\\PHX_at_UTA\\simulation.mp4"
+}

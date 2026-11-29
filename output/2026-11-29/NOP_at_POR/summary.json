@@ -1,0 +1,47 @@
+{
+  "game_id": "22600309",
+  "tip_est": "2026-11-29 18:00:00",
+  "arena": "Moda Center, Portland",
+  "away": {
+    "abbrev": "NOP",
+    "city": "New Orleans",
+    "name": "Pelicans",
+    "ortg": 108.7,
+    "drtg": 115.7,
+    "pace": 101.3
+  },
+  "home": {
+    "abbrev": "POR",
+    "city": "Portland",
+    "name": "Trail Blazers",
+    "ortg": 113.3,
+    "drtg": 107.9,
+    "pace": 101.3
+  },
+  "sims": 10000,
+  "home_win_prob": 0.7001,
+  "mean_score": [
+    110.4,
+    119.0
+  ],
+  "median_score": [
+    110,
+    119
+  ],
+  "p10_score": [
+    95,
+    103
+  ],
+  "p90_score": [
+    126,
+    135
+  ],
+  "selected_score": [
+    103,
+    120
+  ],
+  "selected_seed": 902777881,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-29\\NOP_at_POR\\simulation.mp4"
+}
