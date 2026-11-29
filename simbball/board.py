@@ -97,7 +97,8 @@ def _season(logs: pl.DataFrame) -> dict[int, tuple[dict, int]]:
     return averages
 
 
-def _recent(logs: pl.DataFrame, directory: dict) -> dict[int, list[dict]]:
+def _game_logs(logs: pl.DataFrame, directory: dict) -> dict[int, list[dict]]:
+    """Every played game this season, newest first."""
     played = logs.filter(pl.col("numMinutes") > 0).sort("gameDateTimeEst")
     columns = [
         "personId",
@@ -122,11 +123,10 @@ def _recent(logs: pl.DataFrame, directory: dict) -> dict[int, list[dict]]:
     by_player: dict[int, list[dict]] = {}
     for row in played.select(columns).iter_rows(named=True):
         by_player.setdefault(int(row["personId"]), []).append(row)
-    recent: dict[int, list[dict]] = {}
+    logs_by_player: dict[int, list[dict]] = {}
     for person_id, games in by_player.items():
-        last = games[-5:]
-        last.reverse()
-        recent[person_id] = [
+        games.reverse()
+        logs_by_player[person_id] = [
             {
                 "date": str(game["gameDateTimeEst"])[:10],
                 "opponent": _abbrev(directory, str(game["opponentteamCity"] or ""), str(game["opponentteamName"] or "")),
@@ -145,9 +145,9 @@ def _recent(logs: pl.DataFrame, directory: dict) -> dict[int, list[dict]]:
                 "ftm": int(game["freeThrowsMade"] or 0),
                 "fta": int(game["freeThrowsAttempted"] or 0),
             }
-            for game in last
+            for game in games
         ]
-    return recent
+    return logs_by_player
 
 
 def _body(comment: str) -> str:
@@ -215,9 +215,10 @@ def write_board(raw: Path, day: date, out_dir: Path) -> None:
     directory = load_directory(raw)
     logs = _read_player_logs(raw, day)
     positions = _positions(raw, logs)
-    recent = _recent(logs, directory)
+    played = _game_logs(logs, directory)
     season = _season(logs)
     players = []
+    profiles = []
     for game in games:
         slug = _slug(game)
         folder = out_dir / slug
@@ -228,13 +229,33 @@ def write_board(raw: Path, day: date, out_dir: Path) -> None:
         home = game["home"]["abbrev"]
         away = game["away"]["abbrev"]
         for row in mean.values():
-            if float(row["minutes"]) < 8:
-                continue
             person_id = int(row["person_id"])
             made = float(row["fgm"])
             attempted = float(row["fga"])
             team = row["team"]
             opponent = home if team == away else away
+            season_line, season_games = season.get(person_id, (None, 0))
+            profile = {
+                "person_id": person_id,
+                "name": row["name"],
+                "team": team,
+                "opponent": opponent,
+                "slug": slug,
+                "game_id": game.get("game_id") or "",
+                "starter": str(row["starter"]) == "1",
+                "position": positions.get(person_id, ""),
+                "jersey": row["jersey"],
+                "season": season_line,
+                "season_games": season_games,
+                "games": played.get(person_id, []),
+                "mean": _line(row),
+                "common": _line(common.get(person_id)),
+                "common_kind": common_kind,
+                "common_n": int(game.get("mode_count") or 0),
+            }
+            profiles.append(profile)
+            if float(row["minutes"]) < 8:
+                continue
             players.append(
                 {
                     "person_id": person_id,
@@ -242,21 +263,26 @@ def write_board(raw: Path, day: date, out_dir: Path) -> None:
                     "team": team,
                     "opponent": opponent,
                     "slug": slug,
-                    "game_id": game.get("game_id") or "",
-                    "starter": str(row["starter"]) == "1",
-                    "position": positions.get(person_id, ""),
+                    "game_id": profile["game_id"],
+                    "starter": profile["starter"],
+                    "position": profile["position"],
                     "jersey": row["jersey"],
                     "fg_pct": round(made / attempted, 4) if attempted else 0.0,
-                    "season": season.get(person_id, (None, 0))[0],
-                    "season_games": season.get(person_id, (None, 0))[1],
-                    "last5": recent.get(person_id, []),
-                    "mean": _line(row),
-                    "common": _line(common.get(person_id)),
+                    "season": season_line,
+                    "season_games": season_games,
+                    "last5": profile["games"][:5],
+                    "mean": profile["mean"],
+                    "common": profile["common"],
                     "common_kind": common_kind,
-                    "common_n": int(game.get("mode_count") or 0),
+                    "common_n": profile["common_n"],
                 }
             )
     players.sort(key=lambda row: (-row["fg_pct"], -row["mean"]["pts"], row["name"]))
+    profiles.sort(key=lambda row: (row["slug"], row["team"], row["name"]))
+    (out_dir / "players.json").write_text(
+        json.dumps({"date": day.isoformat(), "players": profiles}),
+        encoding="utf-8",
+    )
     payload = {
         "date": day.isoformat(),
         "players": players,
