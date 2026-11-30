@@ -1,0 +1,47 @@
+{
+  "game_id": "22600312",
+  "tip_est": "2026-11-30 19:00:00",
+  "arena": "Spectrum Center, Charlotte",
+  "away": {
+    "abbrev": "WAS",
+    "city": "Washington",
+    "name": "Wizards",
+    "ortg": 110.0,
+    "drtg": 115.1,
+    "pace": 99.0
+  },
+  "home": {
+    "abbrev": "CHA",
+    "city": "Charlotte",
+    "name": "Hornets",
+    "ortg": 107.9,
+    "drtg": 115.1,
+    "pace": 97.9
+  },
+  "sims": 10000,
+  "home_win_prob": 0.6855,
+  "mean_score": [
+    109.0,
+    117.2
+  ],
+  "median_score": [
+    109,
+    117
+  ],
+  "p10_score": [
+    94,
+    101
+  ],
+  "p90_score": [
+    125,
+    133
+  ],
+  "selected_score": [
+    109,
+    117
+  ],
+  "selected_seed": 1876239162,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-30\\WAS_at_CHA\\simulation.mp4"
+}

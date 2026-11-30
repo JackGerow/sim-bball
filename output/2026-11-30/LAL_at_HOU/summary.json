@@ -1,0 +1,47 @@
+{
+  "game_id": "22600315",
+  "tip_est": "2026-11-30 19:30:00",
+  "arena": "Toyota Center, Houston",
+  "away": {
+    "abbrev": "LAL",
+    "city": "Los Angeles",
+    "name": "Lakers",
+    "ortg": 113.1,
+    "drtg": 108.4,
+    "pace": 99.4
+  },
+  "home": {
+    "abbrev": "HOU",
+    "city": "Houston",
+    "name": "Rockets",
+    "ortg": 119.8,
+    "drtg": 110.8,
+    "pace": 98.6
+  },
+  "sims": 10000,
+  "home_win_prob": 0.3879,
+  "mean_score": [
+    113.4,
+    108.5
+  ],
+  "median_score": [
+    113,
+    108
+  ],
+  "p10_score": [
+    98,
+    93
+  ],
+  "p90_score": [
+    129,
+    124
+  ],
+  "selected_score": [
+    112,
+    107
+  ],
+  "selected_seed": 1548958419,
+  "mode_count": 23,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-30\\LAL_at_HOU\\simulation.mp4"
+}

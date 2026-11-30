@@ -1,0 +1,47 @@
+{
+  "game_id": "22600318",
+  "tip_est": "2026-11-30 22:00:00",
+  "arena": "Golden 1 Center, Sacramento",
+  "away": {
+    "abbrev": "NOP",
+    "city": "New Orleans",
+    "name": "Pelicans",
+    "ortg": 108.3,
+    "drtg": 114.8,
+    "pace": 101.7
+  },
+  "home": {
+    "abbrev": "SAC",
+    "city": "Sacramento",
+    "name": "Kings",
+    "ortg": 106.6,
+    "drtg": 116.5,
+    "pace": 100.4
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4216,
+  "mean_score": [
+    118.3,
+    115.1
+  ],
+  "median_score": [
+    118,
+    115
+  ],
+  "p10_score": [
+    102,
+    99
+  ],
+  "p90_score": [
+    134,
+    131
+  ],
+  "selected_score": [
+    117,
+    115
+  ],
+  "selected_seed": 723455045,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-30\\NOP_at_SAC\\simulation.mp4"
+}

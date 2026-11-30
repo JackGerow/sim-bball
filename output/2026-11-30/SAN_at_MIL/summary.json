@@ -1,0 +1,47 @@
+{
+  "game_id": "22600317",
+  "tip_est": "2026-11-30 20:00:00",
+  "arena": "Fiserv Forum, Milwaukee",
+  "away": {
+    "abbrev": "SAN",
+    "city": "San Antonio",
+    "name": "Spurs",
+    "ortg": 114.9,
+    "drtg": 106.2,
+    "pace": 100.1
+  },
+  "home": {
+    "abbrev": "MIL",
+    "city": "Milwaukee",
+    "name": "Bucks",
+    "ortg": 109.7,
+    "drtg": 114.8,
+    "pace": 100.5
+  },
+  "sims": 10000,
+  "home_win_prob": 0.3976,
+  "mean_score": [
+    115.2,
+    110.7
+  ],
+  "median_score": [
+    115,
+    111
+  ],
+  "p10_score": [
+    99,
+    95
+  ],
+  "p90_score": [
+    131,
+    127
+  ],
+  "selected_score": [
+    115,
+    113
+  ],
+  "selected_seed": 1169488619,
+  "mode_count": 22,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-30\\SAN_at_MIL\\simulation.mp4"
+}

@@ -1,0 +1,47 @@
+{
+  "game_id": "22600316",
+  "tip_est": "2026-11-30 20:00:00",
+  "arena": "American Airlines Center, Dallas",
+  "away": {
+    "abbrev": "BOS",
+    "city": "Boston",
+    "name": "Celtics",
+    "ortg": 109.2,
+    "drtg": 107.6,
+    "pace": 99.3
+  },
+  "home": {
+    "abbrev": "DAL",
+    "city": "Dallas",
+    "name": "Mavericks",
+    "ortg": 111.9,
+    "drtg": 110.6,
+    "pace": 103.0
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4161,
+  "mean_score": [
+    112.5,
+    108.9
+  ],
+  "median_score": [
+    112,
+    109
+  ],
+  "p10_score": [
+    97,
+    93
+  ],
+  "p90_score": [
+    129,
+    125
+  ],
+  "selected_score": [
+    115,
+    105
+  ],
+  "selected_seed": 1277714066,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-30\\BOS_at_DAL\\simulation.mp4"
+}

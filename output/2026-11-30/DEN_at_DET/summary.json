@@ -1,0 +1,47 @@
+{
+  "game_id": "22600313",
+  "tip_est": "2026-11-30 19:00:00",
+  "arena": "Little Caesars Arena, Detroit",
+  "away": {
+    "abbrev": "DEN",
+    "city": "Denver",
+    "name": "Nuggets",
+    "ortg": 114.0,
+    "drtg": 114.4,
+    "pace": 100.4
+  },
+  "home": {
+    "abbrev": "DET",
+    "city": "Detroit",
+    "name": "Pistons",
+    "ortg": 112.5,
+    "drtg": 108.7,
+    "pace": 98.0
+  },
+  "sims": 10000,
+  "home_win_prob": 0.6041,
+  "mean_score": [
+    110.7,
+    115.0
+  ],
+  "median_score": [
+    111,
+    115
+  ],
+  "p10_score": [
+    95,
+    99
+  ],
+  "p90_score": [
+    126,
+    131
+  ],
+  "selected_score": [
+    107,
+    115
+  ],
+  "selected_seed": 1052525501,
+  "mode_count": 20,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-11-30\\DEN_at_DET\\simulation.mp4"
+}
