@@ -19,9 +19,9 @@
     "pace": 102.6
   },
   "sims": 10000,
-  "home_win_prob": 0.4575,
+  "home_win_prob": 0.4578,
   "mean_score": [
-    116.5,
+    116.6,
     114.6
   ],
   "median_score": [
@@ -37,11 +37,11 @@
     131
   ],
   "selected_score": [
-    119,
-    117
+    120,
+    115
   ],
-  "selected_seed": 1257332039,
-  "mode_count": 22,
+  "selected_seed": 204168425,
+  "mode_count": 20,
   "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
   "video": "output\\2026-12-01\\NYK_at_CHI\\simulation.mp4"
 }

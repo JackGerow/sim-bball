@@ -19,13 +19,13 @@
     "pace": 99.4
   },
   "sims": 10000,
-  "home_win_prob": 0.6493,
+  "home_win_prob": 0.6445,
   "mean_score": [
-    108.4,
-    115.1
+    108.6,
+    115.0
   ],
   "median_score": [
-    108,
+    109,
     115
   ],
   "p10_score": [
@@ -37,11 +37,11 @@
     131
   ],
   "selected_score": [
-    109,
-    115
+    103,
+    114
   ],
-  "selected_seed": 133777824,
-  "mode_count": 18,
+  "selected_seed": 1289372274,
+  "mode_count": 19,
   "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
   "video": "output\\2026-12-01\\UTA_at_GSW\\simulation.mp4"
 }

@@ -19,14 +19,14 @@
     "pace": 101.7
   },
   "sims": 10000,
-  "home_win_prob": 0.3985,
+  "home_win_prob": 0.4,
   "mean_score": [
-    112.9,
-    108.5
+    113.0,
+    108.8
   ],
   "median_score": [
     113,
-    108
+    109
   ],
   "p10_score": [
     97,
@@ -38,10 +38,10 @@
   ],
   "selected_score": [
     110,
-    107
+    104
   ],
-  "selected_seed": 1555795806,
-  "mode_count": 19,
+  "selected_seed": 344986289,
+  "mode_count": 18,
   "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
   "video": "output\\2026-12-01\\MIN_at_POR\\simulation.mp4"
 }

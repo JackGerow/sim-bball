@@ -19,10 +19,10 @@
     "pace": 103.2
   },
   "sims": 10000,
-  "home_win_prob": 0.5292,
+  "home_win_prob": 0.5253,
   "mean_score": [
     119.1,
-    120.4
+    120.3
   ],
   "median_score": [
     119,
@@ -34,14 +34,14 @@
   ],
   "p90_score": [
     135,
-    137
+    136
   ],
   "selected_score": [
     113,
     118
   ],
   "selected_seed": 63632517,
-  "mode_count": 17,
+  "mode_count": 18,
   "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
   "video": "output\\2026-12-01\\IND_at_CLE\\simulation.mp4"
 }
