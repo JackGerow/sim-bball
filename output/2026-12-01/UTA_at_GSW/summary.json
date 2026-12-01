@@ -1,0 +1,47 @@
+{
+  "game_id": "22600326",
+  "tip_est": "2026-12-01 22:00:00",
+  "arena": "Chase Center, San Francisco",
+  "away": {
+    "abbrev": "UTA",
+    "city": "Utah",
+    "name": "Jazz",
+    "ortg": 109.1,
+    "drtg": 112.5,
+    "pace": 99.6
+  },
+  "home": {
+    "abbrev": "GSW",
+    "city": "Golden State",
+    "name": "Warriors",
+    "ortg": 108.7,
+    "drtg": 111.4,
+    "pace": 99.4
+  },
+  "sims": 10000,
+  "home_win_prob": 0.6493,
+  "mean_score": [
+    108.4,
+    115.1
+  ],
+  "median_score": [
+    108,
+    115
+  ],
+  "p10_score": [
+    92,
+    99
+  ],
+  "p90_score": [
+    125,
+    131
+  ],
+  "selected_score": [
+    109,
+    115
+  ],
+  "selected_seed": 133777824,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-01\\UTA_at_GSW\\simulation.mp4"
+}

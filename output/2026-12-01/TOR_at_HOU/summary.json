@@ -1,0 +1,47 @@
+{
+  "game_id": "22600323",
+  "tip_est": "2026-12-01 20:30:00",
+  "arena": "Toyota Center, Houston",
+  "away": {
+    "abbrev": "TOR",
+    "city": "Toronto",
+    "name": "Raptors",
+    "ortg": 113.9,
+    "drtg": 112.5,
+    "pace": 99.0
+  },
+  "home": {
+    "abbrev": "HOU",
+    "city": "Houston",
+    "name": "Rockets",
+    "ortg": 119.8,
+    "drtg": 110.8,
+    "pace": 98.6
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4544,
+  "mean_score": [
+    111.8,
+    109.9
+  ],
+  "median_score": [
+    112,
+    110
+  ],
+  "p10_score": [
+    96,
+    95
+  ],
+  "p90_score": [
+    127,
+    125
+  ],
+  "selected_score": [
+    118,
+    109
+  ],
+  "selected_seed": 1121869552,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-01\\TOR_at_HOU\\simulation.mp4"
+}

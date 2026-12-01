@@ -1,0 +1,47 @@
+{
+  "game_id": "22600322",
+  "tip_est": "2026-12-01 20:00:00",
+  "arena": "United Center, Chicago",
+  "away": {
+    "abbrev": "NYK",
+    "city": "New York",
+    "name": "Knicks",
+    "ortg": 111.7,
+    "drtg": 109.6,
+    "pace": 98.1
+  },
+  "home": {
+    "abbrev": "CHI",
+    "city": "Chicago",
+    "name": "Bulls",
+    "ortg": 113.2,
+    "drtg": 113.8,
+    "pace": 102.6
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4575,
+  "mean_score": [
+    116.5,
+    114.6
+  ],
+  "median_score": [
+    117,
+    115
+  ],
+  "p10_score": [
+    100,
+    99
+  ],
+  "p90_score": [
+    133,
+    131
+  ],
+  "selected_score": [
+    119,
+    117
+  ],
+  "selected_seed": 1257332039,
+  "mode_count": 22,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-01\\NYK_at_CHI\\simulation.mp4"
+}

@@ -1,0 +1,47 @@
+{
+  "game_id": "22600324",
+  "tip_est": "2026-12-01 21:00:00",
+  "arena": "Mortgage Matchup Center, Phoenix",
+  "away": {
+    "abbrev": "LAC",
+    "city": "LA",
+    "name": "Clippers",
+    "ortg": 109.1,
+    "drtg": 113.8,
+    "pace": 99.4
+  },
+  "home": {
+    "abbrev": "PHX",
+    "city": "Phoenix",
+    "name": "Suns",
+    "ortg": 112.8,
+    "drtg": 112.2,
+    "pace": 101.0
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5555,
+  "mean_score": [
+    111.9,
+    114.2
+  ],
+  "median_score": [
+    112,
+    114
+  ],
+  "p10_score": [
+    96,
+    98
+  ],
+  "p90_score": [
+    128,
+    130
+  ],
+  "selected_score": [
+    110,
+    116
+  ],
+  "selected_seed": 1062311273,
+  "mode_count": 21,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-01\\LAC_at_PHX\\simulation.mp4"
+}

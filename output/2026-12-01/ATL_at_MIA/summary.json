@@ -1,0 +1,47 @@
+{
+  "game_id": "22600321",
+  "tip_est": "2026-12-01 19:30:00",
+  "arena": "Kaseya Center, Miami",
+  "away": {
+    "abbrev": "ATL",
+    "city": "Atlanta",
+    "name": "Hawks",
+    "ortg": 110.9,
+    "drtg": 106.9,
+    "pace": 104.7
+  },
+  "home": {
+    "abbrev": "MIA",
+    "city": "Miami",
+    "name": "Heat",
+    "ortg": 115.2,
+    "drtg": 113.3,
+    "pace": 102.5
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4509,
+  "mean_score": [
+    116.3,
+    114.1
+  ],
+  "median_score": [
+    116,
+    114
+  ],
+  "p10_score": [
+    100,
+    98
+  ],
+  "p90_score": [
+    133,
+    130
+  ],
+  "selected_score": [
+    118,
+    109
+  ],
+  "selected_seed": 230940450,
+  "mode_count": 20,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-01\\ATL_at_MIA\\simulation.mp4"
+}

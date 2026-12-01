@@ -1,0 +1,47 @@
+{
+  "game_id": "22600319",
+  "tip_est": "2026-12-01 19:00:00",
+  "arena": "Rocket Arena, Cleveland",
+  "away": {
+    "abbrev": "IND",
+    "city": "Indiana",
+    "name": "Pacers",
+    "ortg": 109.2,
+    "drtg": 112.6,
+    "pace": 101.0
+  },
+  "home": {
+    "abbrev": "CLE",
+    "city": "Cleveland",
+    "name": "Cavaliers",
+    "ortg": 114.2,
+    "drtg": 116.3,
+    "pace": 103.2
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5715,
+  "mean_score": [
+    117.7,
+    120.6
+  ],
+  "median_score": [
+    118,
+    120
+  ],
+  "p10_score": [
+    102,
+    104
+  ],
+  "p90_score": [
+    134,
+    137
+  ],
+  "selected_score": [
+    113,
+    123
+  ],
+  "selected_seed": 1564942406,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-01\\IND_at_CLE\\simulation.mp4"
+}

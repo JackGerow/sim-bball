@@ -1,0 +1,47 @@
+{
+  "game_id": "22600320",
+  "tip_est": "2026-12-01 19:00:00",
+  "arena": "Xfinity Mobile Arena, Philadelphia",
+  "away": {
+    "abbrev": "MEM",
+    "city": "Memphis",
+    "name": "Grizzlies",
+    "ortg": 115.3,
+    "drtg": 111.1,
+    "pace": 99.9
+  },
+  "home": {
+    "abbrev": "PHI",
+    "city": "Philadelphia",
+    "name": "76ers",
+    "ortg": 114.2,
+    "drtg": 114.6,
+    "pace": 99.6
+  },
+  "sims": 10000,
+  "home_win_prob": 0.477,
+  "mean_score": [
+    114.0,
+    113.2
+  ],
+  "median_score": [
+    114,
+    113
+  ],
+  "p10_score": [
+    98,
+    98
+  ],
+  "p90_score": [
+    130,
+    129
+  ],
+  "selected_score": [
+    117,
+    115
+  ],
+  "selected_seed": 218436284,
+  "mode_count": 20,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-01\\MEM_at_PHI\\simulation.mp4"
+}

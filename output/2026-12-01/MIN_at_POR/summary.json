@@ -1,0 +1,47 @@
+{
+  "game_id": "22600325",
+  "tip_est": "2026-12-01 23:00:00",
+  "arena": "Moda Center, Portland",
+  "away": {
+    "abbrev": "MIN",
+    "city": "Minnesota",
+    "name": "Timberwolves",
+    "ortg": 112.8,
+    "drtg": 105.3,
+    "pace": 101.0
+  },
+  "home": {
+    "abbrev": "POR",
+    "city": "Portland",
+    "name": "Trail Blazers",
+    "ortg": 112.6,
+    "drtg": 107.5,
+    "pace": 101.7
+  },
+  "sims": 10000,
+  "home_win_prob": 0.3985,
+  "mean_score": [
+    112.9,
+    108.5
+  ],
+  "median_score": [
+    113,
+    108
+  ],
+  "p10_score": [
+    97,
+    93
+  ],
+  "p90_score": [
+    129,
+    125
+  ],
+  "selected_score": [
+    110,
+    107
+  ],
+  "selected_seed": 1555795806,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-01\\MIN_at_POR\\simulation.mp4"
+}
