@@ -156,6 +156,28 @@ def load_depth_charts(path: Path) -> list[DepthSlot]:
     return parse_depth_charts(path.read_text(encoding="utf-8"))
 
 
+def parse_returns(text: str) -> list[str]:
+    """Lines from the returns file. Blank lines and # comments are ignored.
+
+    A team name on its own line applies to the player names under it.
+    Which lines are teams is decided by the caller, because that depends
+    on the team directory.
+    """
+    lines: list[str] = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        lines.append(line)
+    return lines
+
+
+def load_returns(path: Path) -> list[str]:
+    if not path.exists():
+        return []
+    return parse_returns(path.read_text(encoding="utf-8"))
+
+
 def _person_key(name: str) -> str:
     text = name.lower().replace(".", " ").replace("'", "").replace("-", " ")
     parts = [part for part in text.split() if part not in _SUFFIXES]
@@ -201,8 +223,30 @@ def _lookup_person(
 
 def match_person(name: str, people: list[tuple[int, str, str]]) -> int | None:
     """Match a single report name to a (person_id, first, last) row for one team."""
+    hits = person_hits(name, people)
+    if len(hits) != 1:
+        return None
+    return next(iter(hits))
+
+
+def person_hits(name: str, people: list[tuple[int, str, str]]) -> set[int]:
+    """Every player the report name could refer to.
+
+    A full name wins, then a first initial plus last name, then a last name.
+    """
     exact, by_initial_last, by_last = _build_person_index(people)
-    return _lookup_person(name, exact, by_initial_last, by_last)
+    key = _person_key(name)
+    hits = exact.get(key, set())
+    if hits:
+        return set(hits)
+    parts = key.split()
+    if len(parts) >= 2 and parts[0]:
+        hits = by_initial_last.get(f"{parts[0][0]} {' '.join(parts[1:])}", set())
+        if hits:
+            return set(hits)
+    if parts:
+        return set(by_last.get(parts[-1], set()))
+    return set()
 
 
 def match_players(injuries: list[Injury], people: list[tuple[int, str, str]]) -> tuple[dict[int, Injury], list[Injury]]:

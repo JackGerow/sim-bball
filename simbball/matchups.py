@@ -1,17 +1,19 @@
 """On-court usage and scoring for the five players actually sharing the floor.
 
-Play-by-play through the 2025-26 season records substitutions, so each shot
-and turnover can be charged to the five offensive players and the five
-defenders on the court. An exact ten-man group is used when that group has
-been seen enough. Most 2026 lineups are new, so a new group falls back to
-how the player has played next to each of those teammates, and to how
-opposing shooters have fared with each of those five defenders on the floor.
+Play-by-play records substitutions, so each shot and turnover can be charged
+to the five offensive players and the five defenders on the court. This
+season's rows store the tip time in gameDateTimeEst_g and the team in
+playerteamId. Older rows use gameDateTimeEst and teamId. An exact ten-man
+group is used when that group has been seen enough. A group that has not
+falls back to how the player has played next to each of those teammates, and
+to how opposing shooters have fared with each of those five defenders.
 """
 
 from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 import polars as pl
@@ -55,7 +57,7 @@ class MatchupBook:
     possessions: int = 0
 
 
-def _starters(raw: Path) -> dict[str, dict[int, list[int]]]:
+def _starters(raw: Path, end: str) -> dict[str, dict[int, list[int]]]:
     frame = (
         pl.scan_csv(
             raw / "PlayerStatistics.csv",
@@ -72,7 +74,7 @@ def _starters(raw: Path) -> dict[str, dict[int, list[int]]]:
         .filter(
             (pl.col("gameType") == "Regular Season")
             & (pl.col("gameDateTimeEst") >= HISTORY_START)
-            & (pl.col("gameDateTimeEst") < HISTORY_END)
+            & (pl.col("gameDateTimeEst") < end)
             & (pl.col("startingPosition").fill_null("") != "")
         )
         .select(["gameId", "personId", "playerteamId"])
@@ -90,19 +92,36 @@ def _starters(raw: Path) -> dict[str, dict[int, list[int]]]:
     return {game: teams for game, teams in out.items() if sum(len(v) == 5 for v in teams.values()) >= 2}
 
 
-def build_matchup_book(raw: Path) -> MatchupBook:
-    starters = _starters(raw)
+def build_matchup_book(raw: Path, day: date | None = None) -> MatchupBook:
+    end = day.isoformat() if day is not None else HISTORY_END
+    starters = _starters(raw, end)
     game_ids = list(starters)
-    print(f"Reading lineup stints from {len(game_ids):,} games", flush=True)
+    print(f"Reading lineup stints from {len(game_ids):,} games through {end}", flush=True)
     events = (
         pl.scan_parquet(raw / "PlayByPlay.parquet")
+        .with_columns(
+            pl.coalesce(["gameDateTimeEst", "gameDateTimeEst_g"]).alias("played_at"),
+            pl.coalesce(["teamId", "playerteamId"]).alias("team_key"),
+        )
         .filter(
-            (pl.col("gameDateTimeEst") >= HISTORY_START)
-            & (pl.col("gameDateTimeEst") < HISTORY_END)
+            (pl.col("played_at") >= HISTORY_START)
+            & (pl.col("played_at") < end)
             & pl.col("gameId").is_in(game_ids)
             & pl.col("actionType").is_in(["period", "substitution", "2pt", "3pt", "turnover"])
         )
-        .select(["gameId", "orderNumber", "period", "actionType", "subType", "personId", "teamId", "shotResult", "description"])
+        .select(
+            [
+                "gameId",
+                "orderNumber",
+                "period",
+                "actionType",
+                "subType",
+                "personId",
+                pl.col("team_key").alias("teamId"),
+                "shotResult",
+                "description",
+            ]
+        )
         .collect()
         .sort(["gameId", "orderNumber"])
     )

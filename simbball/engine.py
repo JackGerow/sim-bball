@@ -203,6 +203,7 @@ class _Side:
         self.blk = _weights(team.players, "blk")
         self.pf = _weights(team.players, "pf")
         self.plan = build_rotation(team.players, team.starter_idx)
+        self.observed = False
         self.box = np.zeros((self.n, NSTATS), dtype=np.int32)
         self.secs = np.zeros(self.n, dtype=np.float64)
         self.fouls = np.zeros(self.n, dtype=np.int16)
@@ -234,8 +235,10 @@ def _lineup_for(side: _Side, quarter: int, clock: float) -> list[int]:
     if quarter <= 4:
         elapsed = (quarter - 1) * 720.0 + (720.0 - clock)
         slot = int(min(95, max(0, elapsed // 30.0)))
-        # Hold a lineup for two minutes so the video is not a stream of subs.
-        slot = (slot // 4) * 4
+        # A planned rotation is held for two minutes so the video is not a
+        # stream of subs. An observed night already has its own sub times.
+        if not side.observed:
+            slot = (slot // 4) * 4
         desired = list(side.plan[slot])
     else:
         desired = list(side.team.starter_idx)
@@ -283,6 +286,122 @@ def _snap(side: _Side) -> list[list[float]]:
     return rows
 
 
+def _role(player: Player) -> str:
+    if player.center and not player.guard:
+        return "big"
+    if player.guard and not player.center:
+        return "guard"
+    return "wing"
+
+
+def _splice_returners(side: _Side, plan: list[list[int]], exits: set[int] | frozenset[int] = frozenset()) -> None:
+    """Fill a player up to his minute target inside a copied night.
+
+    Used for someone who has not played recently, and for someone who left
+    a copied night early. Slots come off teammates who are over their own
+    target, same position first.
+    """
+    players = side.team.players
+    exit_ids = set(exits)
+    counts = [sum(1 for five in plan if index in five) for index in range(len(players))]
+    returners = [
+        index
+        for index, player in enumerate(players)
+        if player.returning or player.person_id in exit_ids
+    ]
+    returners.sort(key=lambda index: players[index].target_sec, reverse=True)
+
+    def spare(index: int) -> int:
+        target = int(round(players[index].target_sec / 30.0))
+        return counts[index] - target
+
+    for index in returners:
+        need = min(96, max(0, int(round(players[index].target_sec / 30.0))))
+        short = need - counts[index]
+        if short <= 0:
+            continue
+        same = [
+            other
+            for other in range(len(players))
+            if other != index and not players[other].returning and _role(players[other]) == _role(players[index]) and spare(other) > 0
+        ]
+        other_roles = [
+            other
+            for other in range(len(players))
+            if other != index and not players[other].returning and other not in same and spare(other) > 0
+        ]
+        donors = same + other_roles
+        appearances = {donor: [slot for slot, five in enumerate(plan) if donor in five] for donor in donors}
+        while short > 0:
+            donor = None
+            best = 0
+            for candidate in donors:
+                left = spare(candidate)
+                if left > best:
+                    best = left
+                    donor = candidate
+            if donor is None:
+                break
+            options = [slot for slot in appearances[donor] if index not in plan[slot] and donor in plan[slot]]
+            if not options:
+                counts[donor] = int(round(players[donor].target_sec / 30.0))
+                continue
+            slot = options[len(options) // 2]
+            plan[slot] = [index if player == donor else player for player in plan[slot]]
+            appearances[donor].remove(slot)
+            counts[donor] -= 1
+            counts[index] += 1
+            short -= 1
+
+
+def _pick_rotation(side: _Side, rng: np.random.Generator) -> None:
+    """Use a real night's substitutions when that night's roster is the closest."""
+    nights = getattr(side.team, "rotations", None) or []
+    if not nights:
+        return
+    available = {player.person_id for player in side.team.players}
+    expected = {player.person_id for player in side.team.players if player.target_sec >= 8 * 60}
+    scored = []
+    for date, played, slots, exits in nights:
+        on_floor = set(played)
+        scored.append(
+            (
+                len(on_floor & expected),
+                -len(on_floor - available),
+                -len(expected - on_floor),
+                date,
+                slots,
+                exits,
+            )
+        )
+    scored.sort(reverse=True)
+    best = scored[0][:3]
+    pool = [item for item in scored if item[:3] == best][:5]
+    _overlap, _missing, _absent, _date, slots, exits = pool[int(rng.random() * len(pool))]
+    index = {player.person_id: i for i, player in enumerate(side.team.players)}
+    plan: list[list[int]] = []
+    for five in slots:
+        chosen: list[int] = []
+        for pid in five or ():
+            idx = index.get(int(pid))
+            if idx is not None and idx not in chosen:
+                chosen.append(idx)
+        if len(chosen) < 5:
+            for idx in side.order:
+                if idx not in chosen:
+                    chosen.append(idx)
+                if len(chosen) == 5:
+                    break
+        if len(chosen) < 5:
+            return
+        plan.append(chosen[:5])
+    if len(plan) != 96:
+        return
+    _splice_returners(side, plan, exits)
+    side.plan = plan
+    side.observed = True
+
+
 def simulate_game(
     home: TeamModel,
     away: TeamModel,
@@ -292,6 +411,8 @@ def simulate_game(
 ) -> GameSim:
     rng = np.random.default_rng(seed)
     sides = [_Side(home), _Side(away)]
+    _pick_rotation(sides[0], rng)
+    _pick_rotation(sides[1], rng)
     profiles = [
         _matchup(home, away, True, league),
         _matchup(away, home, False, league),
@@ -542,7 +663,7 @@ def simulate_game(
                             off.box[handler, FG3M] += 1
                         points = 3 if is3 else 2
                         add_points(off_i, handler, points)
-                        if rng.random() < (ASSIST_RATE_3 if is3 else ASSIST_RATE_2):
+                        if rng.random() < (off.team.assist3 if is3 else off.team.assist2):
                             assist = _wchoice([i for i in off.lineup if i != handler], off.ast, rng.random())
                             off.box[assist, AST] += 1
                         if record:

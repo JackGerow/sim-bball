@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime
 from pathlib import Path
 
@@ -13,8 +13,10 @@ from simbball.reports import (
     canonical_team,
     load_depth_charts,
     load_injuries,
+    load_returns,
     match_person,
     match_players,
+    person_hits,
     resolve_team,
 )
 from simbball.teams import TeamInfo, load_directory
@@ -31,6 +33,8 @@ DECAY = 0.90
 # A player who appeared in any of the team's recent games stays on the
 # roster. The injury file only removes someone it lists as out or doubtful.
 # It does not have to name a healthy player for him to be included.
+# returns.txt puts back a player who has been out long enough to fall off
+# that window, including someone with no games this season.
 ROSTER_GAMES = 8
 _POSITIONS = ("PG", "SG", "SF", "PF", "C")
 # Less than one recent start, so a real replacement beats the depth chart
@@ -67,6 +71,9 @@ class Player:
     starter: bool
     guard: bool
     center: bool
+    # Listed in returns.txt. He may have no recent games, so a copied
+    # night from this season has to be given his minutes.
+    returning: bool = False
 
     @property
     def last_upper(self) -> str:
@@ -96,6 +103,11 @@ class TeamModel:
     steal_share: float
     tov_forced: float
     games: int
+    # Observed regulation lineups from this season's substitutions.
+    # Each night is (date, players who appeared, 96 five-man slots, early exits).
+    rotations: list = field(default_factory=list)
+    assist2: float = 0.57
+    assist3: float = 0.80
 
 
 @dataclass
@@ -672,6 +684,157 @@ def _choose_starters(
         player.starter = player.person_id in chosen_ids
 
 
+def _season_floor(stamp: str) -> str:
+    year = int(stamp[:4])
+    month = int(stamp[5:7])
+    start_year = year if month >= 10 else year - 1
+    return f"{start_year}-10-01"
+
+
+def _latest_team_ids(raw: Path, person_ids: set[int], day: date) -> dict[int, int]:
+    if not person_ids:
+        return {}
+    frame = (
+        pl.scan_csv(
+            raw / "PlayerStatistics.csv",
+            schema_overrides={"personId": pl.Int64, "playerteamId": pl.Float64, "gameDateTimeEst": pl.Utf8},
+            ignore_errors=True,
+        )
+        .filter(
+            pl.col("personId").is_in(list(person_ids))
+            & pl.col("gameDateTimeEst").is_not_null()
+            & (pl.col("gameDateTimeEst") < day.isoformat())
+        )
+        .group_by("personId")
+        .agg(pl.col("playerteamId").sort_by("gameDateTimeEst").last())
+        .collect()
+    )
+    found: dict[int, int] = {}
+    for row in frame.iter_rows(named=True):
+        team_id = row["playerteamId"]
+        if team_id is None:
+            continue
+        found[int(row["personId"])] = int(team_id)
+    return found
+
+
+def _prior_minutes(raw: Path, person_ids: set[int]) -> dict[int, float]:
+    """Average minutes from the last games of the most recent season he played."""
+    if not person_ids:
+        return {}
+    frame = (
+        pl.scan_csv(
+            raw / "PlayerStatistics.csv",
+            schema_overrides={
+                "personId": pl.Int64,
+                "numMinutes": pl.Utf8,
+                "gameDateTimeEst": pl.Utf8,
+                "gameType": pl.Utf8,
+            },
+            ignore_errors=True,
+        )
+        .filter(
+            pl.col("personId").is_in(list(person_ids))
+            & (pl.col("gameType") == "Regular Season")
+            & pl.col("gameDateTimeEst").is_not_null()
+            & (pl.col("gameDateTimeEst") < "2026-10-01")
+        )
+        .with_columns(pl.col("numMinutes").cast(pl.Float64, strict=False).fill_null(0.0))
+        .filter(pl.col("numMinutes") > 0)
+        .select(["personId", "gameDateTimeEst", "numMinutes"])
+        .collect()
+    )
+    found: dict[int, float] = {}
+    for person_id in person_ids:
+        rows = frame.filter(pl.col("personId") == person_id).sort("gameDateTimeEst")
+        if rows.is_empty():
+            continue
+        start = _season_floor(str(rows["gameDateTimeEst"][-1]))
+        sample = rows.filter(pl.col("gameDateTimeEst") >= start).tail(ROSTER_GAMES)
+        found[person_id] = float(sample["numMinutes"].mean())
+    return found
+
+
+def _resolve_returns(
+    raw: Path,
+    day: date,
+    directory: dict[int, TeamInfo],
+    people: list[tuple[int, str, str]],
+) -> tuple[dict[int, int], list[str]]:
+    """person_id -> team_id for returns.txt, plus lines that matched nobody."""
+    lines = load_returns(raw / "returns.txt")
+    if not lines:
+        return {}, []
+    full_names = [f"{info.city} {info.name}" for info in directory.values()]
+    team_of = {f"{info.city} {info.name}": team_id for team_id, info in directory.items()}
+    current: int | None = None
+    pending: list[tuple[int | None, str, set[int]]] = []
+    unmatched: list[str] = []
+    for line in lines:
+        resolved = resolve_team(line, full_names)
+        hits = person_hits(line, people)
+        if resolved is not None and len(hits) != 1:
+            current = team_of[resolved]
+            continue
+        if not hits:
+            unmatched.append(line)
+            continue
+        pending.append((current, line, hits))
+    needed = {person_id for _, _, hits in pending for person_id in hits}
+    latest = _latest_team_ids(raw, needed, day)
+    assigned: dict[int, int] = {}
+    for team_id, line, hits in pending:
+        choices = set(hits)
+        if len(choices) > 1 and team_id is not None:
+            on_team = {person_id for person_id in choices if latest.get(person_id) == team_id}
+            if on_team:
+                choices = on_team
+        if len(choices) != 1:
+            unmatched.append(line)
+            continue
+        person_id = next(iter(choices))
+        destination = team_id if team_id is not None else latest.get(person_id)
+        if destination is None or destination not in directory:
+            unmatched.append(line)
+            continue
+        assigned[person_id] = destination
+    return assigned, unmatched
+
+
+def _seat_returners(players: list[Player], chart: dict[int, list[tuple[str, int]]]) -> None:
+    """A returning player who is first on the depth chart at his position starts."""
+    wanted: list[int] = []
+    for player in players:
+        if not player.returning:
+            continue
+        position = _best_position(chart.get(player.person_id))
+        if _rank_at(chart.get(player.person_id), position) != 1:
+            continue
+        player.starter = True
+        wanted.append(player.person_id)
+    protected = set(wanted)
+    while wanted:
+        starters = [player for player in players if player.starter]
+        if len(starters) <= 5:
+            return
+        demote = [player for player in starters if player.person_id not in protected]
+        if not demote:
+            return
+
+        def key(player: Player) -> tuple:
+            worst = None
+            for person_id in wanted:
+                position = _best_position(chart.get(person_id))
+                rank = _rank_at(chart.get(player.person_id), position)
+                if rank is None:
+                    continue
+                worst = rank if worst is None else max(worst, rank)
+            return (worst is None, -(worst or 0), player.target_sec)
+
+        demote.sort(key=key)
+        demote[0].starter = False
+
+
 def _player_pool(
     logs: pl.DataFrame,
     team_id: int,
@@ -682,12 +845,18 @@ def _player_pool(
     latest_team: dict[int, int] | None = None,
     name_map: dict[int, tuple[str, bool, bool]] | None = None,
     chart: dict[int, list[tuple[str, int]]] | None = None,
+    coming_back: dict[int, float] | None = None,
+    return_names: dict[int, tuple[str, str]] | None = None,
+    short_games: set[tuple[str, int]] | None = None,
 ) -> list[Player]:
     held_out = held_out or set()
     cleared = cleared or set()
     latest_team = latest_team or {}
     name_map = name_map or {}
     chart = chart or {}
+    coming_back = coming_back or {}
+    return_names = return_names or {}
+    short_games = short_games or set()
     team_logs = logs.filter(pl.col("playerteamId") == team_id).sort("gameDateTimeEst")
     games = (
         team_logs.select(["gameId", "gameDateTimeEst"])
@@ -729,13 +898,19 @@ def _player_pool(
         rate_num = {k: 0.0 for k in ("min", "fga", "fgm", "fg3a", "fg3m", "fta", "ftm", "oreb", "dreb", "ast", "stl", "blk", "tov", "pf", "pts")}
         rate_w = 0.0
         minute_samples: list[float] = []
+        censored_recent = False
         # Walk team games from newest so the decay matches the team model.
         order = {gid: i for i, gid in enumerate(reversed(game_ids))}
         for game in season_logs:
             if game["gameId"] not in last_ids and float(game["numMinutes"]) <= 0:
                 continue
+            played_on = str(game.get("gameDateTimeEst") or "")[:10]
+            left_early = (played_on, pid) in short_games
             if game["gameId"] in last_ids and not _is_out(game["comment"]):
-                minute_samples.append(float(game["numMinutes"]))
+                if left_early:
+                    censored_recent = True
+                else:
+                    minute_samples.append(float(game["numMinutes"]))
             if float(game["numMinutes"]) <= 0 or _is_out(game["comment"]):
                 continue
             w = DECAY ** order.get(game["gameId"], 8)
@@ -759,8 +934,11 @@ def _player_pool(
                 ("points", "pts"),
             ):
                 rate_num[dst] += w * float(game[src])
-        if not minute_samples and pid in cleared:
+        if not minute_samples and (pid in cleared or censored_recent):
             for game in reversed(season_logs):
+                played_on = str(game.get("gameDateTimeEst") or "")[:10]
+                if (played_on, pid) in short_games:
+                    continue
                 if float(game["numMinutes"]) > 0 and not _is_out(game["comment"]):
                     minute_samples.append(float(game["numMinutes"]))
                 if len(minute_samples) >= ROSTER_GAMES:
@@ -772,7 +950,28 @@ def _player_pool(
         players.append(
             _make_player(row, info, rate_num, minutes, target, False, career.get(pid))
         )
+    present = {player.person_id for player in players}
+    empty = {key: 0.0 for key in ("min", "fga", "fgm", "fg3a", "fg3m", "fta", "ftm", "oreb", "dreb", "ast", "stl", "blk", "tov", "pf", "pts")}
+    for pid, target in coming_back.items():
+        if pid in present:
+            continue
+        if pid in held_out or target <= 0 or career.get(pid) is None:
+            continue
+        meta = name_map.get(pid, ("", False, False))
+        first, last = return_names.get(pid, (meta[0], ""))
+        row = {
+            "personId": pid,
+            "firstName": first or meta[0],
+            "lastName": last,
+            "_guard": "1" if meta[1] else "0",
+            "_center": "1" if meta[2] else "0",
+        }
+        players.append(_make_player(row, info, dict(empty), 0.0, target, False, career.get(pid)))
+    for player in players:
+        if player.person_id in coming_back:
+            player.returning = True
     _choose_starters(players, by_player, game_ids, held_out, chart)
+    _seat_returners(players, chart)
     return players
 
 
@@ -902,7 +1101,10 @@ def build_world(raw: Path, day: date | None = None) -> World:
     league, league_raw = _league_from_games(games)
     from simbball.matchups import build_matchup_book
 
-    league.matchups = build_matchup_book(raw)
+    league.matchups = build_matchup_book(raw, day)
+    from simbball.stints import load_court
+
+    court = load_court(raw, day)
     history = _history_priors(raw, league)
     players_file = pl.read_csv(
         raw / "Players.csv",
@@ -913,6 +1115,7 @@ def build_world(raw: Path, day: date | None = None) -> World:
             "forward": pl.Utf8,
             "center": pl.Utf8,
             "firstName": pl.Utf8,
+            "lastName": pl.Utf8,
         },
         ignore_errors=True,
     )
@@ -934,6 +1137,19 @@ def build_world(raw: Path, day: date | None = None) -> World:
         names_by_team.setdefault(int(row["playerteamId"]), []).append(
             (int(row["personId"]), str(row["firstName"] or ""), str(row["lastName"] or ""))
         )
+    everyone = [
+        (int(row["personId"]), str(row.get("firstName") or ""), str(row.get("lastName") or ""))
+        for row in players_file.iter_rows(named=True)
+    ]
+    returning, return_misses = _resolve_returns(raw, day, directory, everyone)
+    return_names = {person_id: (first, last) for person_id, first, last in everyone if person_id in returning}
+    prior_minutes = _prior_minutes(raw, set(returning))
+    for person_id, team_id in returning.items():
+        known = {pid for pid, _, _ in names_by_team.get(team_id, [])}
+        if person_id in known:
+            continue
+        first, last = return_names.get(person_id, ("", ""))
+        names_by_team.setdefault(team_id, []).append((person_id, first, last))
     ruled_out: list[str] = []
     ruled_in: list[str] = []
     unmatched: list[str] = []
@@ -980,6 +1196,14 @@ def build_world(raw: Path, day: date | None = None) -> World:
         matched, missed = match_players(injuries_by_team.get(team_key, []), names_by_team.get(team_id, []))
         held_out = {pid for pid, injury in matched.items() if injury.unavailable}
         cleared = {pid for pid, injury in matched.items() if not injury.unavailable}
+        coming_back = {
+            person_id: prior_minutes.get(person_id, 0.0)
+            for person_id, destination in returning.items()
+            if destination == team_id
+        }
+        # The returns file is the override. A stale "out" row does not sit him.
+        held_out -= set(coming_back)
+        cleared |= set(coming_back)
         for injury in missed:
             unmatched.append(f"{info.abbrev} {injury.name}")
         on_last = {int(row["personId"]): row for row in roster_rows}
@@ -993,6 +1217,9 @@ def build_world(raw: Path, day: date | None = None) -> World:
             latest_team,
             name_map,
             charts.get(team_id, {}),
+            coming_back,
+            return_names,
+            court.short_games,
         )
         ordered, starter_idx = _finish_roster(roster, jersey_map, name_map)
         added = [player for player in ordered if player.person_id not in on_last]
@@ -1038,6 +1265,9 @@ def build_world(raw: Path, day: date | None = None) -> World:
             steal_share=info_row["steal_share"],
             tov_forced=info_row["tov_forced"],
             games=info_row["games"],
+            rotations=court.rotations.get(team_id, []),
+            assist2=court.assist2.get(team_id, court.league_assist2),
+            assist3=court.assist3.get(team_id, court.league_assist3),
         )
     if added_names:
         print("Roster  last 8 games; the injury report only sits players it lists", flush=True)
@@ -1051,4 +1281,24 @@ def build_world(raw: Path, day: date | None = None) -> World:
             print("  playing   " + ", ".join(ruled_in), flush=True)
         if unmatched:
             print("  unmatched " + ", ".join(unmatched), flush=True)
+    back = []
+    left_out: list[str] = []
+    for team_id, model in models.items():
+        names = [f"{player.first} {player.last}" for player in model.players if player.returning]
+        if names:
+            back.append(f"{model.abbrev} " + ", ".join(names))
+        playing = {player.person_id for player in model.players}
+        for person_id, destination in returning.items():
+            if destination != team_id or person_id in playing:
+                continue
+            first, last = return_names.get(person_id, ("", ""))
+            left_out.append(f"{model.abbrev} {first} {last}".strip())
+    if back or return_misses or left_out:
+        print("Returns file  listed players are available", flush=True)
+        for line in back:
+            print("  back      " + line, flush=True)
+        if left_out:
+            print("  no rating " + ", ".join(left_out), flush=True)
+        if return_misses:
+            print("  unmatched " + ", ".join(return_misses), flush=True)
     return World(as_of=day, league=league, teams=models, games=schedule)

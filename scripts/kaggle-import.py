@@ -16,7 +16,7 @@ ENV_FILE = ROOT / ".env"
 OUTPUT_DIR = ROOT / "data" / "raw"
 DATASET = "eoinamoore/historical-nba-data-and-player-box-scores"
 # These live next to the dataset but are not part of it.
-LOCAL_FILES = {"injuries.txt", "depth-charts.txt"}
+LOCAL_FILES = {"injuries.txt", "depth-charts.txt", "returns.txt"}
 
 
 def load_env(path: Path) -> None:

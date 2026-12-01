@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from simbball.reports import load_depth_charts, load_injuries, resolve_team
+from simbball.reports import load_depth_charts, load_injuries, load_returns, resolve_team
 from simbball.teams import load_directory
 
 RAW = ROOT / "data" / "raw"
@@ -23,6 +23,11 @@ def main() -> None:
     charts = load_depth_charts(RAW / "depth-charts.txt")
     directory = load_directory(RAW)
     full_names = [f"{team.city} {team.name}" for team in directory.values()]
+
+    returns = load_returns(RAW / "returns.txt")
+    print(f"returns  {len(returns)} lines")
+    for line in returns:
+        print(f"  {line}")
 
     print(f"injuries  {len(injuries)} players  {len({row.team for row in injuries})} teams")
     current = ""

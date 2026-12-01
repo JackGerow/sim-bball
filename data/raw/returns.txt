@@ -1,0 +1,9 @@
+# Players who are back and should be projected.
+# One full name per line.
+# A name here is treated as available even when he has no games this
+# season, or none in the team's last eight, and even when injuries.txt
+# still lists him as out.
+# A team on its own line places the names under it. With no team listed,
+# the player stays on the last team he played for.
+
+Tyrese Haliburton
