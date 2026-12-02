@@ -294,64 +294,50 @@ def _role(player: Player) -> str:
     return "wing"
 
 
-def _splice_returners(side: _Side, plan: list[list[int]], exits: set[int] | frozenset[int] = frozenset()) -> None:
-    """Fill a player up to his minute target inside a copied night.
+def _fit_minutes(side: _Side, plan: list[list[int]]) -> None:
+    """Move a copied night's minutes onto each player's own target.
 
-    Used for someone who has not played recently, and for someone who left
-    a copied night early. Slots come off teammates who are over their own
-    target, same position first.
+    The night still decides who shares the floor. A short night, an early
+    exit, or a teammate who is out tonight does not become the player's
+    minute total. Slots come off whoever is over his target, same position first.
     """
     players = side.team.players
-    exit_ids = set(exits)
-    counts = [sum(1 for five in plan if index in five) for index in range(len(players))]
-    returners = [
-        index
-        for index, player in enumerate(players)
-        if player.returning or player.person_id in exit_ids
-    ]
-    returners.sort(key=lambda index: players[index].target_sec, reverse=True)
+    n = len(players)
+    counts = [sum(1 for five in plan if index in five) for index in range(n)]
+    appearances = {index: [slot for slot, five in enumerate(plan) if index in five] for index in range(n)}
+
+    def target_slots(index: int) -> int:
+        return min(96, max(0, int(round(players[index].target_sec / 30.0))))
 
     def spare(index: int) -> int:
-        target = int(round(players[index].target_sec / 30.0))
-        return counts[index] - target
+        return counts[index] - target_slots(index)
 
-    for index in returners:
-        need = min(96, max(0, int(round(players[index].target_sec / 30.0))))
-        short = need - counts[index]
-        if short <= 0:
-            continue
-        same = [
-            other
-            for other in range(len(players))
-            if other != index and not players[other].returning and _role(players[other]) == _role(players[index]) and spare(other) > 0
-        ]
-        other_roles = [
-            other
-            for other in range(len(players))
-            if other != index and not players[other].returning and other not in same and spare(other) > 0
-        ]
-        donors = same + other_roles
-        appearances = {donor: [slot for slot, five in enumerate(plan) if donor in five] for donor in donors}
-        while short > 0:
-            donor = None
-            best = 0
-            for candidate in donors:
-                left = spare(candidate)
-                if left > best:
-                    best = left
-                    donor = candidate
-            if donor is None:
+    progress = True
+    while progress:
+        progress = False
+        shorts = sorted(range(n), key=lambda index: spare(index))
+        for index in shorts:
+            if spare(index) >= 0:
                 break
-            options = [slot for slot in appearances[donor] if index not in plan[slot] and donor in plan[slot]]
-            if not options:
-                counts[donor] = int(round(players[donor].target_sec / 30.0))
-                continue
-            slot = options[len(options) // 2]
-            plan[slot] = [index if player == donor else player for player in plan[slot]]
-            appearances[donor].remove(slot)
-            counts[donor] -= 1
-            counts[index] += 1
-            short -= 1
+            role = _role(players[index])
+            donors = sorted(
+                (other for other in range(n) if other != index and spare(other) > 0),
+                key=lambda other: (_role(players[other]) != role, -spare(other)),
+            )
+            for donor in donors:
+                options = [slot for slot in appearances[donor] if index not in plan[slot] and donor in plan[slot]]
+                if not options:
+                    continue
+                slot = options[len(options) // 2]
+                plan[slot] = [index if player == donor else player for player in plan[slot]]
+                appearances[donor].remove(slot)
+                appearances[index].append(slot)
+                counts[donor] -= 1
+                counts[index] += 1
+                progress = True
+                break
+            if progress:
+                break
 
 
 def _pick_rotation(side: _Side, rng: np.random.Generator) -> None:
@@ -377,7 +363,7 @@ def _pick_rotation(side: _Side, rng: np.random.Generator) -> None:
     scored.sort(reverse=True)
     best = scored[0][:3]
     pool = [item for item in scored if item[:3] == best][:5]
-    _overlap, _missing, _absent, _date, slots, exits = pool[int(rng.random() * len(pool))]
+    _overlap, _missing, _absent, _date, slots, _exits = pool[int(rng.random() * len(pool))]
     index = {player.person_id: i for i, player in enumerate(side.team.players)}
     plan: list[list[int]] = []
     for five in slots:
@@ -397,7 +383,7 @@ def _pick_rotation(side: _Side, rng: np.random.Generator) -> None:
         plan.append(chosen[:5])
     if len(plan) != 96:
         return
-    _splice_returners(side, plan, exits)
+    _fit_minutes(side, plan)
     side.plan = plan
     side.observed = True
 

@@ -906,7 +906,9 @@ def _player_pool(
                 continue
             played_on = str(game.get("gameDateTimeEst") or "")[:10]
             left_early = (played_on, pid) in short_games
-            if game["gameId"] in last_ids and not _is_out(game["comment"]):
+            # A scratch is a night he sat. It does not pull down the minutes
+            # he plays when he is in the game.
+            if game["gameId"] in last_ids and not _is_out(game["comment"]) and float(game["numMinutes"]) > 0:
                 if left_early:
                     censored_recent = True
                 else:
@@ -1046,15 +1048,30 @@ def _finish_roster(players: list[Player], jerseys: dict[int, str], names: dict[i
         must = [p for p in pool if p.starter]
         bench = sorted((p for p in pool if not p.starter), key=lambda p: p.target_sec, reverse=True)
         pool = must + bench[: 11 - len(must)]
-    # Injured stars leave a minutes hole. Spread it across the rotation.
+    # A played-game average ignores the nights a bench player sat, so the
+    # raw targets can sum to more than 48 minutes. Take that excess off the
+    # low end. A player whose games are 30 minutes keeps 30. Minutes left
+    # open by someone who is out stay with whoever played them on the copied
+    # night, instead of being spread onto the stars.
+    team_min = 240.0 * 60.0
     total = sum(p.target_sec for p in pool)
     if total <= 0:
         for player in pool:
-            player.target_sec = 240.0 * 60.0 / len(pool)
-    else:
-        scale = (240.0 * 60.0) / total
-        for player in pool:
-            player.target_sec *= scale
+            player.target_sec = team_min / len(pool)
+    elif total > team_min:
+        extra = total - team_min
+        bench = sorted((player for player in pool if player.target_sec < 24.0 * 60.0), key=lambda player: player.target_sec)
+        for player in bench:
+            if extra <= 0:
+                break
+            cut = min(player.target_sec, extra)
+            player.target_sec -= cut
+            extra -= cut
+        total = sum(player.target_sec for player in pool)
+        if extra > 0 and total > 0:
+            scale = team_min / total
+            for player in pool:
+                player.target_sec *= scale
     cap = 38.0 * 60.0
     for _ in range(8):
         over = [player for player in pool if player.target_sec > cap + 0.5]
