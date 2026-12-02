@@ -19,10 +19,10 @@
     "pace": 101.7
   },
   "sims": 10000,
-  "home_win_prob": 0.3585,
+  "home_win_prob": 0.3479,
   "mean_score": [
-    117.7,
-    111.6
+    117.8,
+    111.1
   ],
   "median_score": [
     118,
@@ -37,10 +37,10 @@
     127
   ],
   "selected_score": [
-    119,
+    118,
     112
   ],
-  "selected_seed": 868307846,
+  "selected_seed": 1767317365,
   "mode_count": 22,
   "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
   "video": "output\\2026-12-02\\LAL_at_NOP\\simulation.mp4"

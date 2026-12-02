@@ -19,13 +19,13 @@
     "pace": 104.9
   },
   "sims": 10000,
-  "home_win_prob": 0.7584,
+  "home_win_prob": 0.7706,
   "mean_score": [
-    111.2,
+    110.6,
     123.2
   ],
   "median_score": [
-    111,
+    110,
     123
   ],
   "p10_score": [
@@ -33,15 +33,15 @@
     108
   ],
   "p90_score": [
-    128,
+    127,
     139
   ],
   "selected_score": [
-    112,
-    124
+    111,
+    122
   ],
-  "selected_seed": 1066078810,
-  "mode_count": 19,
+  "selected_seed": 332675718,
+  "mode_count": 20,
   "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
   "video": "output\\2026-12-02\\BKN_at_OKC\\simulation.mp4"
 }

@@ -19,29 +19,29 @@
     "pace": 98.0
   },
   "sims": 10000,
-  "home_win_prob": 0.5996,
+  "home_win_prob": 0.6441,
   "mean_score": [
-    106.0,
-    110.4
+    106.6,
+    112.7
   ],
   "median_score": [
     106,
-    110
+    113
   ],
   "p10_score": [
-    90,
-    94
+    91,
+    97
   ],
   "p90_score": [
-    122,
-    127
+    123,
+    129
   ],
   "selected_score": [
-    103,
-    110
+    109,
+    112
   ],
-  "selected_seed": 1500858556,
-  "mode_count": 18,
+  "selected_seed": 1099214542,
+  "mode_count": 22,
   "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
   "video": "output\\2026-12-02\\MEM_at_DET\\simulation.mp4"
 }

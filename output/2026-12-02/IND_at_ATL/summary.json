@@ -19,13 +19,13 @@
     "pace": 104.7
   },
   "sims": 10000,
-  "home_win_prob": 0.6741,
+  "home_win_prob": 0.6703,
   "mean_score": [
-    110.4,
-    118.2
+    110.8,
+    118.3
   ],
   "median_score": [
-    110,
+    111,
     118
   ],
   "p10_score": [
@@ -33,15 +33,15 @@
     102
   ],
   "p90_score": [
-    126,
+    127,
     134
   ],
   "selected_score": [
-    106,
-    121
+    118,
+    120
   ],
-  "selected_seed": 1881194373,
-  "mode_count": 18,
+  "selected_seed": 1756582308,
+  "mode_count": 19,
   "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
   "video": "output\\2026-12-02\\IND_at_ATL\\simulation.mp4"
 }

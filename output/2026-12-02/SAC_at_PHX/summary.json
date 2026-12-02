@@ -19,9 +19,9 @@
     "pace": 101.0
   },
   "sims": 10000,
-  "home_win_prob": 0.7106,
+  "home_win_prob": 0.708,
   "mean_score": [
-    109.1,
+    109.2,
     118.6
   ],
   "median_score": [
@@ -29,19 +29,19 @@
     119
   ],
   "p10_score": [
-    93,
+    94,
     103
   ],
   "p90_score": [
     125,
-    134
+    135
   ],
   "selected_score": [
-    110,
-    116
+    108,
+    129
   ],
-  "selected_seed": 1236439552,
-  "mode_count": 19,
+  "selected_seed": 911955271,
+  "mode_count": 20,
   "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
   "video": "output\\2026-12-02\\SAC_at_PHX\\simulation.mp4"
 }

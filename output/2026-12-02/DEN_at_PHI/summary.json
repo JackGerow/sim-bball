@@ -19,29 +19,29 @@
     "pace": 99.6
   },
   "sims": 10000,
-  "home_win_prob": 0.411,
+  "home_win_prob": 0.436,
   "mean_score": [
-    120.2,
-    116.3
+    119.7,
+    116.9
   ],
   "median_score": [
     120,
-    116
+    117
   ],
   "p10_score": [
-    105,
-    100
+    104,
+    101
   ],
   "p90_score": [
     135,
     133
   ],
   "selected_score": [
-    117,
-    113
+    122,
+    121
   ],
-  "selected_seed": 92768402,
-  "mode_count": 20,
+  "selected_seed": 1843307238,
+  "mode_count": 21,
   "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
   "video": "output\\2026-12-02\\DEN_at_PHI\\simulation.mp4"
 }
