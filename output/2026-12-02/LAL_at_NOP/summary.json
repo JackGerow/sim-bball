@@ -1,0 +1,47 @@
+{
+  "game_id": "22600332",
+  "tip_est": "2026-12-02 20:00:00",
+  "arena": "Smoothie King Center, New Orleans",
+  "away": {
+    "abbrev": "LAL",
+    "city": "Los Angeles",
+    "name": "Lakers",
+    "ortg": 113.1,
+    "drtg": 108.4,
+    "pace": 99.4
+  },
+  "home": {
+    "abbrev": "NOP",
+    "city": "New Orleans",
+    "name": "Pelicans",
+    "ortg": 108.3,
+    "drtg": 114.8,
+    "pace": 101.7
+  },
+  "sims": 10000,
+  "home_win_prob": 0.3585,
+  "mean_score": [
+    117.7,
+    111.6
+  ],
+  "median_score": [
+    118,
+    111
+  ],
+  "p10_score": [
+    102,
+    96
+  ],
+  "p90_score": [
+    134,
+    127
+  ],
+  "selected_score": [
+    119,
+    112
+  ],
+  "selected_seed": 868307846,
+  "mode_count": 22,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-02\\LAL_at_NOP\\simulation.mp4"
+}

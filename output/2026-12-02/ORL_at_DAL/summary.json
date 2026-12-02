@@ -1,0 +1,47 @@
+{
+  "game_id": "22600330",
+  "tip_est": "2026-12-02 20:00:00",
+  "arena": "American Airlines Center, Dallas",
+  "away": {
+    "abbrev": "ORL",
+    "city": "Orlando",
+    "name": "Magic",
+    "ortg": 111.3,
+    "drtg": 111.3,
+    "pace": 97.4
+  },
+  "home": {
+    "abbrev": "DAL",
+    "city": "Dallas",
+    "name": "Mavericks",
+    "ortg": 111.9,
+    "drtg": 110.6,
+    "pace": 103.0
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5571,
+  "mean_score": [
+    108.9,
+    111.2
+  ],
+  "median_score": [
+    108,
+    111
+  ],
+  "p10_score": [
+    93,
+    96
+  ],
+  "p90_score": [
+    125,
+    127
+  ],
+  "selected_score": [
+    103,
+    104
+  ],
+  "selected_seed": 1647058584,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-02\\ORL_at_DAL\\simulation.mp4"
+}

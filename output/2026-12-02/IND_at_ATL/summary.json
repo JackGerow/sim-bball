@@ -1,0 +1,47 @@
+{
+  "game_id": "22600336",
+  "tip_est": "2026-12-02 20:00:00",
+  "arena": "State Farm Arena, Atlanta",
+  "away": {
+    "abbrev": "IND",
+    "city": "Indiana",
+    "name": "Pacers",
+    "ortg": 109.2,
+    "drtg": 112.6,
+    "pace": 101.0
+  },
+  "home": {
+    "abbrev": "ATL",
+    "city": "Atlanta",
+    "name": "Hawks",
+    "ortg": 110.9,
+    "drtg": 106.9,
+    "pace": 104.7
+  },
+  "sims": 10000,
+  "home_win_prob": 0.6741,
+  "mean_score": [
+    110.4,
+    118.2
+  ],
+  "median_score": [
+    110,
+    118
+  ],
+  "p10_score": [
+    95,
+    102
+  ],
+  "p90_score": [
+    126,
+    134
+  ],
+  "selected_score": [
+    106,
+    121
+  ],
+  "selected_seed": 1881194373,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-02\\IND_at_ATL\\simulation.mp4"
+}

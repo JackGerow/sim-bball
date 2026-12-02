@@ -1,0 +1,47 @@
+{
+  "game_id": "22600327",
+  "tip_est": "2026-12-02 19:00:00",
+  "arena": "Little Caesars Arena, Detroit",
+  "away": {
+    "abbrev": "MEM",
+    "city": "Memphis",
+    "name": "Grizzlies",
+    "ortg": 115.3,
+    "drtg": 111.1,
+    "pace": 99.9
+  },
+  "home": {
+    "abbrev": "DET",
+    "city": "Detroit",
+    "name": "Pistons",
+    "ortg": 112.5,
+    "drtg": 108.7,
+    "pace": 98.0
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5996,
+  "mean_score": [
+    106.0,
+    110.4
+  ],
+  "median_score": [
+    106,
+    110
+  ],
+  "p10_score": [
+    90,
+    94
+  ],
+  "p90_score": [
+    122,
+    127
+  ],
+  "selected_score": [
+    103,
+    110
+  ],
+  "selected_seed": 1500858556,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-02\\MEM_at_DET\\simulation.mp4"
+}

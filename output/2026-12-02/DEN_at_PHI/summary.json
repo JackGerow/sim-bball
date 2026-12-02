@@ -1,0 +1,47 @@
+{
+  "game_id": "22600328",
+  "tip_est": "2026-12-02 19:00:00",
+  "arena": "Xfinity Mobile Arena, Philadelphia",
+  "away": {
+    "abbrev": "DEN",
+    "city": "Denver",
+    "name": "Nuggets",
+    "ortg": 114.0,
+    "drtg": 114.4,
+    "pace": 100.4
+  },
+  "home": {
+    "abbrev": "PHI",
+    "city": "Philadelphia",
+    "name": "76ers",
+    "ortg": 114.2,
+    "drtg": 114.6,
+    "pace": 99.6
+  },
+  "sims": 10000,
+  "home_win_prob": 0.411,
+  "mean_score": [
+    120.2,
+    116.3
+  ],
+  "median_score": [
+    120,
+    116
+  ],
+  "p10_score": [
+    105,
+    100
+  ],
+  "p90_score": [
+    135,
+    133
+  ],
+  "selected_score": [
+    117,
+    113
+  ],
+  "selected_seed": 92768402,
+  "mode_count": 20,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-02\\DEN_at_PHI\\simulation.mp4"
+}
