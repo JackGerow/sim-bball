@@ -1,0 +1,47 @@
+{
+  "game_id": "22600337",
+  "tip_est": "2026-12-03 19:30:00",
+  "arena": "Kaseya Center, Miami",
+  "away": {
+    "abbrev": "WAS",
+    "city": "Washington",
+    "name": "Wizards",
+    "ortg": 110.4,
+    "drtg": 115.9,
+    "pace": 98.2
+  },
+  "home": {
+    "abbrev": "MIA",
+    "city": "Miami",
+    "name": "Heat",
+    "ortg": 114.3,
+    "drtg": 112.1,
+    "pace": 102.2
+  },
+  "sims": 10000,
+  "home_win_prob": 0.7277,
+  "mean_score": [
+    110.1,
+    120.3
+  ],
+  "median_score": [
+    110,
+    120
+  ],
+  "p10_score": [
+    94,
+    105
+  ],
+  "p90_score": [
+    126,
+    136
+  ],
+  "selected_score": [
+    112,
+    125
+  ],
+  "selected_seed": 1828398571,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-03\\WAS_at_MIA\\simulation.mp4"
+}

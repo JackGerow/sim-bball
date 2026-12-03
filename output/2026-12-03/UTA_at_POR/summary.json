@@ -1,0 +1,47 @@
+{
+  "game_id": "22600340",
+  "tip_est": "2026-12-03 22:00:00",
+  "arena": "Moda Center, Portland",
+  "away": {
+    "abbrev": "UTA",
+    "city": "Utah",
+    "name": "Jazz",
+    "ortg": 109.2,
+    "drtg": 111.6,
+    "pace": 100.0
+  },
+  "home": {
+    "abbrev": "POR",
+    "city": "Portland",
+    "name": "Trail Blazers",
+    "ortg": 111.7,
+    "drtg": 108.4,
+    "pace": 101.6
+  },
+  "sims": 10000,
+  "home_win_prob": 0.6708,
+  "mean_score": [
+    108.7,
+    116.2
+  ],
+  "median_score": [
+    108,
+    116
+  ],
+  "p10_score": [
+    93,
+    100
+  ],
+  "p90_score": [
+    125,
+    132
+  ],
+  "selected_score": [
+    102,
+    117
+  ],
+  "selected_seed": 1469776763,
+  "mode_count": 21,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-03\\UTA_at_POR\\simulation.mp4"
+}

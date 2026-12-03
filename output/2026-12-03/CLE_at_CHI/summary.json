@@ -1,0 +1,47 @@
+{
+  "game_id": "22600338",
+  "tip_est": "2026-12-03 20:00:00",
+  "arena": "United Center, Chicago",
+  "away": {
+    "abbrev": "CLE",
+    "city": "Cleveland",
+    "name": "Cavaliers",
+    "ortg": 113.4,
+    "drtg": 116.9,
+    "pace": 103.0
+  },
+  "home": {
+    "abbrev": "CHI",
+    "city": "Chicago",
+    "name": "Bulls",
+    "ortg": 113.7,
+    "drtg": 114.0,
+    "pace": 102.6
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5131,
+  "mean_score": [
+    120.3,
+    120.8
+  ],
+  "median_score": [
+    120,
+    121
+  ],
+  "p10_score": [
+    104,
+    104
+  ],
+  "p90_score": [
+    137,
+    138
+  ],
+  "selected_score": [
+    120,
+    123
+  ],
+  "selected_seed": 691558171,
+  "mode_count": 17,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-03\\CLE_at_CHI\\simulation.mp4"
+}
