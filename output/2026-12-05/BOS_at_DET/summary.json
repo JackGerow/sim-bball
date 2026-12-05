@@ -1,0 +1,47 @@
+{
+  "game_id": "22601201",
+  "tip_est": "2026-12-05 19:30:00",
+  "arena": "Little Caesars Arena, Detroit",
+  "away": {
+    "abbrev": "BOS",
+    "city": "Boston",
+    "name": "Celtics",
+    "ortg": 110.4,
+    "drtg": 106.7,
+    "pace": 99.2
+  },
+  "home": {
+    "abbrev": "DET",
+    "city": "Detroit",
+    "name": "Pistons",
+    "ortg": 111.3,
+    "drtg": 106.5,
+    "pace": 98.1
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5507,
+  "mean_score": [
+    105.4,
+    107.5
+  ],
+  "median_score": [
+    105,
+    107
+  ],
+  "p10_score": [
+    89,
+    92
+  ],
+  "p90_score": [
+    122,
+    123
+  ],
+  "selected_score": [
+    105,
+    104
+  ],
+  "selected_seed": 1222736814,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-05\\BOS_at_DET\\simulation.mp4"
+}
