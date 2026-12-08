@@ -1,0 +1,47 @@
+{
+  "game_id": "22601229",
+  "tip_est": "2026-12-08 19:00:00",
+  "arena": "State Farm Arena, Atlanta",
+  "away": {
+    "abbrev": "BOS",
+    "city": "Boston",
+    "name": "Celtics",
+    "ortg": 111.4,
+    "drtg": 107.0,
+    "pace": 98.9
+  },
+  "home": {
+    "abbrev": "ATL",
+    "city": "Atlanta",
+    "name": "Hawks",
+    "ortg": 110.6,
+    "drtg": 108.3,
+    "pace": 103.2
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4724,
+  "mean_score": [
+    110.3,
+    109.0
+  ],
+  "median_score": [
+    110,
+    109
+  ],
+  "p10_score": [
+    94,
+    93
+  ],
+  "p90_score": [
+    126,
+    125
+  ],
+  "selected_score": [
+    107,
+    105
+  ],
+  "selected_seed": 1121652474,
+  "mode_count": 22,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-08\\BOS_at_ATL\\simulation.mp4"
+}

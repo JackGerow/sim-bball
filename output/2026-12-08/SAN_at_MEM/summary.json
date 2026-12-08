@@ -1,0 +1,47 @@
+{
+  "game_id": "22601230",
+  "tip_est": "2026-12-08 21:30:00",
+  "arena": "FedExForum, Memphis",
+  "away": {
+    "abbrev": "SAN",
+    "city": "San Antonio",
+    "name": "Spurs",
+    "ortg": 116.9,
+    "drtg": 109.6,
+    "pace": 100.3
+  },
+  "home": {
+    "abbrev": "MEM",
+    "city": "Memphis",
+    "name": "Grizzlies",
+    "ortg": 112.2,
+    "drtg": 108.4,
+    "pace": 98.6
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5422,
+  "mean_score": [
+    111.1,
+    112.9
+  ],
+  "median_score": [
+    111,
+    113
+  ],
+  "p10_score": [
+    95,
+    97
+  ],
+  "p90_score": [
+    127,
+    129
+  ],
+  "selected_score": [
+    117,
+    112
+  ],
+  "selected_seed": 1705319218,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-08\\SAN_at_MEM\\simulation.mp4"
+}
