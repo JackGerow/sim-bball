@@ -1,0 +1,47 @@
+{
+  "game_id": "22601223",
+  "tip_est": "2026-12-10 22:00:00",
+  "arena": "Chase Center, San Francisco",
+  "away": {
+    "abbrev": "DEN",
+    "city": "Denver",
+    "name": "Nuggets",
+    "ortg": 112.3,
+    "drtg": 113.2,
+    "pace": 100.1
+  },
+  "home": {
+    "abbrev": "GSW",
+    "city": "Golden State",
+    "name": "Warriors",
+    "ortg": 108.5,
+    "drtg": 111.2,
+    "pace": 100.7
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5703,
+  "mean_score": [
+    115.3,
+    118.3
+  ],
+  "median_score": [
+    115,
+    118
+  ],
+  "p10_score": [
+    100,
+    102
+  ],
+  "p90_score": [
+    131,
+    135
+  ],
+  "selected_score": [
+    111,
+    120
+  ],
+  "selected_seed": 151500940,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-10\\DEN_at_GSW\\simulation.mp4"
+}

@@ -1,0 +1,47 @@
+{
+  "game_id": "22601216",
+  "tip_est": "2026-12-10 19:00:00",
+  "arena": "Spectrum Center, Charlotte",
+  "away": {
+    "abbrev": "NYK",
+    "city": "New York",
+    "name": "Knicks",
+    "ortg": 111.6,
+    "drtg": 111.5,
+    "pace": 98.5
+  },
+  "home": {
+    "abbrev": "CHA",
+    "city": "Charlotte",
+    "name": "Hornets",
+    "ortg": 109.3,
+    "drtg": 114.6,
+    "pace": 97.5
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5311,
+  "mean_score": [
+    111.3,
+    112.5
+  ],
+  "median_score": [
+    111,
+    112
+  ],
+  "p10_score": [
+    95,
+    96
+  ],
+  "p90_score": [
+    127,
+    129
+  ],
+  "selected_score": [
+    110,
+    111
+  ],
+  "selected_seed": 241035366,
+  "mode_count": 20,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-10\\NYK_at_CHA\\simulation.mp4"
+}

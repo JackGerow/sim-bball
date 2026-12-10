@@ -1,0 +1,47 @@
+{
+  "game_id": "22601219",
+  "tip_est": "2026-12-10 19:30:00",
+  "arena": "Barclays Center, Brooklyn",
+  "away": {
+    "abbrev": "NOP",
+    "city": "New Orleans",
+    "name": "Pelicans",
+    "ortg": 109.7,
+    "drtg": 114.4,
+    "pace": 102.2
+  },
+  "home": {
+    "abbrev": "BKN",
+    "city": "Brooklyn",
+    "name": "Nets",
+    "ortg": 112.5,
+    "drtg": 115.8,
+    "pace": 99.3
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4876,
+  "mean_score": [
+    115.5,
+    115.1
+  ],
+  "median_score": [
+    115,
+    115
+  ],
+  "p10_score": [
+    100,
+    99
+  ],
+  "p90_score": [
+    131,
+    131
+  ],
+  "selected_score": [
+    113,
+    122
+  ],
+  "selected_seed": 242559435,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-10\\NOP_at_BKN\\simulation.mp4"
+}

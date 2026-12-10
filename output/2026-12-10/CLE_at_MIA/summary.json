@@ -1,0 +1,47 @@
+{
+  "game_id": "22601220",
+  "tip_est": "2026-12-10 19:30:00",
+  "arena": "Kaseya Center, Miami",
+  "away": {
+    "abbrev": "CLE",
+    "city": "Cleveland",
+    "name": "Cavaliers",
+    "ortg": 112.3,
+    "drtg": 116.4,
+    "pace": 102.9
+  },
+  "home": {
+    "abbrev": "MIA",
+    "city": "Miami",
+    "name": "Heat",
+    "ortg": 114.1,
+    "drtg": 114.2,
+    "pace": 102.3
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5363,
+  "mean_score": [
+    118.9,
+    120.4
+  ],
+  "median_score": [
+    119,
+    120
+  ],
+  "p10_score": [
+    103,
+    105
+  ],
+  "p90_score": [
+    136,
+    136
+  ],
+  "selected_score": [
+    114,
+    118
+  ],
+  "selected_seed": 544898525,
+  "mode_count": 22,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-10\\CLE_at_MIA\\simulation.mp4"
+}

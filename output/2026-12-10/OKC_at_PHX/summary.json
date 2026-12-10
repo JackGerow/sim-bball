@@ -1,0 +1,47 @@
+{
+  "game_id": "22601222",
+  "tip_est": "2026-12-10 21:00:00",
+  "arena": "Mortgage Matchup Center, Phoenix",
+  "away": {
+    "abbrev": "OKC",
+    "city": "Oklahoma City",
+    "name": "Thunder",
+    "ortg": 112.5,
+    "drtg": 113.3,
+    "pace": 102.9
+  },
+  "home": {
+    "abbrev": "PHX",
+    "city": "Phoenix",
+    "name": "Suns",
+    "ortg": 111.7,
+    "drtg": 112.3,
+    "pace": 100.5
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4281,
+  "mean_score": [
+    116.1,
+    112.9
+  ],
+  "median_score": [
+    116,
+    113
+  ],
+  "p10_score": [
+    100,
+    97
+  ],
+  "p90_score": [
+    132,
+    129
+  ],
+  "selected_score": [
+    118,
+    110
+  ],
+  "selected_seed": 2003444250,
+  "mode_count": 20,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-10\\OKC_at_PHX\\simulation.mp4"
+}

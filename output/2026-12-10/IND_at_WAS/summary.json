@@ -1,0 +1,47 @@
+{
+  "game_id": "22601218",
+  "tip_est": "2026-12-10 19:00:00",
+  "arena": "Capital One Arena, Washington",
+  "away": {
+    "abbrev": "IND",
+    "city": "Indiana",
+    "name": "Pacers",
+    "ortg": 114.5,
+    "drtg": 111.9,
+    "pace": 100.5
+  },
+  "home": {
+    "abbrev": "WAS",
+    "city": "Washington",
+    "name": "Wizards",
+    "ortg": 111.2,
+    "drtg": 115.6,
+    "pace": 98.9
+  },
+  "sims": 10000,
+  "home_win_prob": 0.3759,
+  "mean_score": [
+    117.8,
+    112.5
+  ],
+  "median_score": [
+    118,
+    113
+  ],
+  "p10_score": [
+    103,
+    97
+  ],
+  "p90_score": [
+    134,
+    128
+  ],
+  "selected_score": [
+    122,
+    116
+  ],
+  "selected_seed": 1396416612,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-10\\IND_at_WAS\\simulation.mp4"
+}

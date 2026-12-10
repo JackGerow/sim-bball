@@ -1,0 +1,47 @@
+{
+  "game_id": "22601226",
+  "tip_est": "2026-12-10 22:30:00",
+  "arena": "Intuit Dome, Inglewood",
+  "away": {
+    "abbrev": "HOU",
+    "city": "Houston",
+    "name": "Rockets",
+    "ortg": 119.8,
+    "drtg": 110.9,
+    "pace": 98.2
+  },
+  "home": {
+    "abbrev": "LAC",
+    "city": "LA",
+    "name": "Clippers",
+    "ortg": 109.5,
+    "drtg": 112.6,
+    "pace": 99.4
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5781,
+  "mean_score": [
+    109.2,
+    112.6
+  ],
+  "median_score": [
+    109,
+    113
+  ],
+  "p10_score": [
+    94,
+    96
+  ],
+  "p90_score": [
+    125,
+    129
+  ],
+  "selected_score": [
+    103,
+    117
+  ],
+  "selected_seed": 1645626715,
+  "mode_count": 18,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-10\\HOU_at_LAC\\simulation.mp4"
+}
