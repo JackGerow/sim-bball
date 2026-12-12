@@ -1,0 +1,47 @@
+{
+  "game_id": "22600341",
+  "tip_est": "2026-12-12 17:00:00",
+  "arena": "FedExForum, Memphis",
+  "away": {
+    "abbrev": "MIL",
+    "city": "Milwaukee",
+    "name": "Bucks",
+    "ortg": 111.9,
+    "drtg": 117.0,
+    "pace": 100.6
+  },
+  "home": {
+    "abbrev": "MEM",
+    "city": "Memphis",
+    "name": "Grizzlies",
+    "ortg": 110.6,
+    "drtg": 108.5,
+    "pace": 98.5
+  },
+  "sims": 10000,
+  "home_win_prob": 0.6861,
+  "mean_score": [
+    109.9,
+    118.3
+  ],
+  "median_score": [
+    110,
+    118
+  ],
+  "p10_score": [
+    94,
+    102
+  ],
+  "p90_score": [
+    126,
+    134
+  ],
+  "selected_score": [
+    110,
+    114
+  ],
+  "selected_seed": 698103409,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-12\\MIL_at_MEM\\simulation.mp4"
+}

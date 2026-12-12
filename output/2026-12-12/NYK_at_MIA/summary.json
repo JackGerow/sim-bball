@@ -1,0 +1,47 @@
+{
+  "game_id": "22600345",
+  "tip_est": "2026-12-12 20:30:00",
+  "arena": "Kaseya Center, Miami",
+  "away": {
+    "abbrev": "NYK",
+    "city": "New York",
+    "name": "Knicks",
+    "ortg": 112.9,
+    "drtg": 111.7,
+    "pace": 97.7
+  },
+  "home": {
+    "abbrev": "MIA",
+    "city": "Miami",
+    "name": "Heat",
+    "ortg": 115.9,
+    "drtg": 112.1,
+    "pace": 102.3
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5621,
+  "mean_score": [
+    112.9,
+    115.5
+  ],
+  "median_score": [
+    113,
+    116
+  ],
+  "p10_score": [
+    97,
+    100
+  ],
+  "p90_score": [
+    129,
+    131
+  ],
+  "selected_score": [
+    112,
+    117
+  ],
+  "selected_seed": 1333241095,
+  "mode_count": 22,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-12\\NYK_at_MIA\\simulation.mp4"
+}

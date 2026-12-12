@@ -1,0 +1,47 @@
+{
+  "game_id": "22600344",
+  "tip_est": "2026-12-12 20:00:00",
+  "arena": "Rocket Arena, Cleveland",
+  "away": {
+    "abbrev": "GSW",
+    "city": "Golden State",
+    "name": "Warriors",
+    "ortg": 111.2,
+    "drtg": 111.6,
+    "pace": 100.9
+  },
+  "home": {
+    "abbrev": "CLE",
+    "city": "Cleveland",
+    "name": "Cavaliers",
+    "ortg": 110.4,
+    "drtg": 118.1,
+    "pace": 102.6
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4822,
+  "mean_score": [
+    118.1,
+    117.2
+  ],
+  "median_score": [
+    118,
+    117
+  ],
+  "p10_score": [
+    101,
+    101
+  ],
+  "p90_score": [
+    135,
+    134
+  ],
+  "selected_score": [
+    119,
+    113
+  ],
+  "selected_seed": 122814977,
+  "mode_count": 20,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-12\\GSW_at_CLE\\simulation.mp4"
+}
