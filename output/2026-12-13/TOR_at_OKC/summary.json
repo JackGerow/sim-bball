@@ -1,0 +1,47 @@
+{
+  "game_id": "22600350",
+  "tip_est": "2026-12-13 15:30:00",
+  "arena": "Paycom Center, Oklahoma City",
+  "away": {
+    "abbrev": "TOR",
+    "city": "Toronto",
+    "name": "Raptors",
+    "ortg": 114.7,
+    "drtg": 114.5,
+    "pace": 99.7
+  },
+  "home": {
+    "abbrev": "OKC",
+    "city": "Oklahoma City",
+    "name": "Thunder",
+    "ortg": 114.0,
+    "drtg": 113.1,
+    "pace": 102.1
+  },
+  "sims": 10000,
+  "home_win_prob": 0.6097,
+  "mean_score": [
+    111.0,
+    115.8
+  ],
+  "median_score": [
+    111,
+    116
+  ],
+  "p10_score": [
+    96,
+    100
+  ],
+  "p90_score": [
+    126,
+    131
+  ],
+  "selected_score": [
+    108,
+    109
+  ],
+  "selected_seed": 2076704784,
+  "mode_count": 22,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-13\\TOR_at_OKC\\simulation.mp4"
+}

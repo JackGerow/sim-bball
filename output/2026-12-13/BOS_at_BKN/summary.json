@@ -1,0 +1,47 @@
+{
+  "game_id": "22600349",
+  "tip_est": "2026-12-13 15:00:00",
+  "arena": "Barclays Center, Brooklyn",
+  "away": {
+    "abbrev": "BOS",
+    "city": "Boston",
+    "name": "Celtics",
+    "ortg": 111.6,
+    "drtg": 106.1,
+    "pace": 98.9
+  },
+  "home": {
+    "abbrev": "BKN",
+    "city": "Brooklyn",
+    "name": "Nets",
+    "ortg": 112.5,
+    "drtg": 115.5,
+    "pace": 99.2
+  },
+  "sims": 10000,
+  "home_win_prob": 0.2818,
+  "mean_score": [
+    114.8,
+    104.9
+  ],
+  "median_score": [
+    115,
+    105
+  ],
+  "p10_score": [
+    99,
+    89
+  ],
+  "p90_score": [
+    131,
+    121
+  ],
+  "selected_score": [
+    114,
+    106
+  ],
+  "selected_seed": 1572119478,
+  "mode_count": 17,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-13\\BOS_at_BKN\\simulation.mp4"
+}
