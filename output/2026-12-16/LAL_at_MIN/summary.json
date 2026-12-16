@@ -1,0 +1,47 @@
+{
+  "game_id": "22600380",
+  "tip_est": "2026-12-16 21:30:00",
+  "arena": "Target Center, Minneapolis",
+  "away": {
+    "abbrev": "LAL",
+    "city": "Los Angeles",
+    "name": "Lakers",
+    "ortg": 113.4,
+    "drtg": 109.5,
+    "pace": 100.4
+  },
+  "home": {
+    "abbrev": "MIN",
+    "city": "Minnesota",
+    "name": "Timberwolves",
+    "ortg": 114.5,
+    "drtg": 107.9,
+    "pace": 100.5
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5364,
+  "mean_score": [
+    110.0,
+    111.6
+  ],
+  "median_score": [
+    110,
+    111
+  ],
+  "p10_score": [
+    94,
+    95
+  ],
+  "p90_score": [
+    126,
+    128
+  ],
+  "selected_score": [
+    110,
+    109
+  ],
+  "selected_seed": 412755335,
+  "mode_count": 21,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-16\\LAL_at_MIN\\simulation.mp4"
+}

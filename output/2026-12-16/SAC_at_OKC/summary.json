@@ -1,0 +1,47 @@
+{
+  "game_id": "22600378",
+  "tip_est": "2026-12-16 20:00:00",
+  "arena": "Paycom Center, Oklahoma City",
+  "away": {
+    "abbrev": "SAC",
+    "city": "Sacramento",
+    "name": "Kings",
+    "ortg": 106.1,
+    "drtg": 115.0,
+    "pace": 100.7
+  },
+  "home": {
+    "abbrev": "OKC",
+    "city": "Oklahoma City",
+    "name": "Thunder",
+    "ortg": 114.1,
+    "drtg": 112.6,
+    "pace": 102.0
+  },
+  "sims": 10000,
+  "home_win_prob": 0.7467,
+  "mean_score": [
+    111.0,
+    122.3
+  ],
+  "median_score": [
+    111,
+    122
+  ],
+  "p10_score": [
+    95,
+    107
+  ],
+  "p90_score": [
+    127,
+    138
+  ],
+  "selected_score": [
+    110,
+    121
+  ],
+  "selected_seed": 151031762,
+  "mode_count": 20,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-16\\SAC_at_OKC\\simulation.mp4"
+}

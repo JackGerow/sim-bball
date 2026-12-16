@@ -1,0 +1,47 @@
+{
+  "game_id": "22600373",
+  "tip_est": "2026-12-16 19:30:00",
+  "arena": "Barclays Center, Brooklyn",
+  "away": {
+    "abbrev": "DAL",
+    "city": "Dallas",
+    "name": "Mavericks",
+    "ortg": 113.5,
+    "drtg": 110.0,
+    "pace": 101.3
+  },
+  "home": {
+    "abbrev": "BKN",
+    "city": "Brooklyn",
+    "name": "Nets",
+    "ortg": 112.3,
+    "drtg": 115.0,
+    "pace": 98.7
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4133,
+  "mean_score": [
+    112.2,
+    108.3
+  ],
+  "median_score": [
+    112,
+    108
+  ],
+  "p10_score": [
+    97,
+    92
+  ],
+  "p90_score": [
+    128,
+    125
+  ],
+  "selected_score": [
+    105,
+    108
+  ],
+  "selected_seed": 1730988496,
+  "mode_count": 20,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-16\\DAL_at_BKN\\simulation.mp4"
+}

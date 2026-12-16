@@ -1,0 +1,47 @@
+{
+  "game_id": "22600377",
+  "tip_est": "2026-12-16 20:00:00",
+  "arena": "Smoothie King Center, New Orleans",
+  "away": {
+    "abbrev": "NYK",
+    "city": "New York",
+    "name": "Knicks",
+    "ortg": 111.6,
+    "drtg": 110.4,
+    "pace": 98.2
+  },
+  "home": {
+    "abbrev": "NOP",
+    "city": "New Orleans",
+    "name": "Pelicans",
+    "ortg": 109.8,
+    "drtg": 112.9,
+    "pace": 101.7
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4435,
+  "mean_score": [
+    115.7,
+    113.5
+  ],
+  "median_score": [
+    116,
+    113
+  ],
+  "p10_score": [
+    100,
+    98
+  ],
+  "p90_score": [
+    132,
+    129
+  ],
+  "selected_score": [
+    118,
+    110
+  ],
+  "selected_seed": 1386124162,
+  "mode_count": 20,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-16\\NYK_at_NOP\\simulation.mp4"
+}

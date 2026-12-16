@@ -1,0 +1,47 @@
+{
+  "game_id": "22600369",
+  "tip_est": "2026-12-16 19:00:00",
+  "arena": "Spectrum Center, Charlotte",
+  "away": {
+    "abbrev": "LAC",
+    "city": "LA",
+    "name": "Clippers",
+    "ortg": 108.6,
+    "drtg": 112.2,
+    "pace": 99.5
+  },
+  "home": {
+    "abbrev": "CHA",
+    "city": "Charlotte",
+    "name": "Hornets",
+    "ortg": 110.0,
+    "drtg": 113.1,
+    "pace": 96.4
+  },
+  "sims": 10000,
+  "home_win_prob": 0.4972,
+  "mean_score": [
+    111.1,
+    111.1
+  ],
+  "median_score": [
+    111,
+    111
+  ],
+  "p10_score": [
+    95,
+    95
+  ],
+  "p90_score": [
+    127,
+    127
+  ],
+  "selected_score": [
+    105,
+    114
+  ],
+  "selected_seed": 69649367,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-16\\LAC_at_CHA\\simulation.mp4"
+}

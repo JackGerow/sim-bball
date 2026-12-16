@@ -1,0 +1,47 @@
+{
+  "game_id": "22600371",
+  "tip_est": "2026-12-16 19:00:00",
+  "arena": "Gainbridge Fieldhouse, Indianapolis",
+  "away": {
+    "abbrev": "GSW",
+    "city": "Golden State",
+    "name": "Warriors",
+    "ortg": 113.2,
+    "drtg": 113.3,
+    "pace": 100.7
+  },
+  "home": {
+    "abbrev": "IND",
+    "city": "Indiana",
+    "name": "Pacers",
+    "ortg": 114.2,
+    "drtg": 111.2,
+    "pace": 100.5
+  },
+  "sims": 10000,
+  "home_win_prob": 0.6411,
+  "mean_score": [
+    110.6,
+    116.9
+  ],
+  "median_score": [
+    110,
+    117
+  ],
+  "p10_score": [
+    95,
+    101
+  ],
+  "p90_score": [
+    127,
+    132
+  ],
+  "selected_score": [
+    105,
+    115
+  ],
+  "selected_seed": 2130912064,
+  "mode_count": 17,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-16\\GSW_at_IND\\simulation.mp4"
+}

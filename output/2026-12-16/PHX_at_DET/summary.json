@@ -1,0 +1,47 @@
+{
+  "game_id": "22600370",
+  "tip_est": "2026-12-16 19:00:00",
+  "arena": "Little Caesars Arena, Detroit",
+  "away": {
+    "abbrev": "PHX",
+    "city": "Phoenix",
+    "name": "Suns",
+    "ortg": 113.2,
+    "drtg": 114.9,
+    "pace": 100.0
+  },
+  "home": {
+    "abbrev": "DET",
+    "city": "Detroit",
+    "name": "Pistons",
+    "ortg": 111.1,
+    "drtg": 109.2,
+    "pace": 97.8
+  },
+  "sims": 10000,
+  "home_win_prob": 0.7153,
+  "mean_score": [
+    103.8,
+    113.4
+  ],
+  "median_score": [
+    104,
+    114
+  ],
+  "p10_score": [
+    89,
+    97
+  ],
+  "p90_score": [
+    119,
+    129
+  ],
+  "selected_score": [
+    106,
+    116
+  ],
+  "selected_seed": 1793090334,
+  "mode_count": 21,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-16\\PHX_at_DET\\simulation.mp4"
+}

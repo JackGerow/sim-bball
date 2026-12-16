@@ -1,0 +1,47 @@
+{
+  "game_id": "22600372",
+  "tip_est": "2026-12-16 19:00:00",
+  "arena": "Kia Center, Orlando",
+  "away": {
+    "abbrev": "CLE",
+    "city": "Cleveland",
+    "name": "Cavaliers",
+    "ortg": 110.3,
+    "drtg": 117.4,
+    "pace": 102.1
+  },
+  "home": {
+    "abbrev": "ORL",
+    "city": "Orlando",
+    "name": "Magic",
+    "ortg": 114.3,
+    "drtg": 109.6,
+    "pace": 97.4
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5565,
+  "mean_score": [
+    112.6,
+    115.0
+  ],
+  "median_score": [
+    112,
+    115
+  ],
+  "p10_score": [
+    97,
+    99
+  ],
+  "p90_score": [
+    129,
+    131
+  ],
+  "selected_score": [
+    114,
+    116
+  ],
+  "selected_seed": 238967955,
+  "mode_count": 20,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-16\\CLE_at_ORL\\simulation.mp4"
+}

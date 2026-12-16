@@ -1,0 +1,47 @@
+{
+  "game_id": "22600376",
+  "tip_est": "2026-12-16 20:00:00",
+  "arena": "FedExForum, Memphis",
+  "away": {
+    "abbrev": "MIA",
+    "city": "Miami",
+    "name": "Heat",
+    "ortg": 115.8,
+    "drtg": 112.0,
+    "pace": 101.7
+  },
+  "home": {
+    "abbrev": "MEM",
+    "city": "Memphis",
+    "name": "Grizzlies",
+    "ortg": 114.4,
+    "drtg": 110.2,
+    "pace": 99.1
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5506,
+  "mean_score": [
+    112.3,
+    114.6
+  ],
+  "median_score": [
+    112,
+    115
+  ],
+  "p10_score": [
+    97,
+    98
+  ],
+  "p90_score": [
+    128,
+    131
+  ],
+  "selected_score": [
+    112,
+    114
+  ],
+  "selected_seed": 1555124469,
+  "mode_count": 22,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-16\\MIA_at_MEM\\simulation.mp4"
+}
