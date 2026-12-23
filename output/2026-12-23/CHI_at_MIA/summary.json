@@ -1,0 +1,47 @@
+{
+  "game_id": "22600428",
+  "tip_est": "2026-12-23 19:30:00",
+  "arena": "Kaseya Center, Miami",
+  "away": {
+    "abbrev": "CHI",
+    "city": "Chicago",
+    "name": "Bulls",
+    "ortg": 113.1,
+    "drtg": 112.9,
+    "pace": 101.3
+  },
+  "home": {
+    "abbrev": "MIA",
+    "city": "Miami",
+    "name": "Heat",
+    "ortg": 114.5,
+    "drtg": 110.3,
+    "pace": 102.8
+  },
+  "sims": 10000,
+  "home_win_prob": 0.633,
+  "mean_score": [
+    113.2,
+    119.0
+  ],
+  "median_score": [
+    113,
+    119
+  ],
+  "p10_score": [
+    97,
+    103
+  ],
+  "p90_score": [
+    129,
+    135
+  ],
+  "selected_score": [
+    116,
+    118
+  ],
+  "selected_seed": 66359410,
+  "mode_count": 21,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-23\\CHI_at_MIA\\simulation.mp4"
+}

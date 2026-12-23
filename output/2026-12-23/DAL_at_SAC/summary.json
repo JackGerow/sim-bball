@@ -1,0 +1,47 @@
+{
+  "game_id": "22600436",
+  "tip_est": "2026-12-23 22:00:00",
+  "arena": "Golden 1 Center, Sacramento",
+  "away": {
+    "abbrev": "DAL",
+    "city": "Dallas",
+    "name": "Mavericks",
+    "ortg": 117.1,
+    "drtg": 112.2,
+    "pace": 100.0
+  },
+  "home": {
+    "abbrev": "SAC",
+    "city": "Sacramento",
+    "name": "Kings",
+    "ortg": 106.5,
+    "drtg": 115.8,
+    "pace": 101.1
+  },
+  "sims": 10000,
+  "home_win_prob": 0.436,
+  "mean_score": [
+    116.3,
+    113.7
+  ],
+  "median_score": [
+    116,
+    114
+  ],
+  "p10_score": [
+    101,
+    98
+  ],
+  "p90_score": [
+    132,
+    129
+  ],
+  "selected_score": [
+    115,
+    110
+  ],
+  "selected_seed": 130166299,
+  "mode_count": 23,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-23\\DAL_at_SAC\\simulation.mp4"
+}

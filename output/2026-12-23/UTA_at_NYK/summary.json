@@ -1,0 +1,47 @@
+{
+  "game_id": "22600429",
+  "tip_est": "2026-12-23 19:30:00",
+  "arena": "Madison Square Garden, New York",
+  "away": {
+    "abbrev": "UTA",
+    "city": "Utah",
+    "name": "Jazz",
+    "ortg": 110.1,
+    "drtg": 116.3,
+    "pace": 103.0
+  },
+  "home": {
+    "abbrev": "NYK",
+    "city": "New York",
+    "name": "Knicks",
+    "ortg": 111.2,
+    "drtg": 111.6,
+    "pace": 97.9
+  },
+  "sims": 10000,
+  "home_win_prob": 0.6984,
+  "mean_score": [
+    112.5,
+    121.3
+  ],
+  "median_score": [
+    112,
+    121
+  ],
+  "p10_score": [
+    97,
+    106
+  ],
+  "p90_score": [
+    129,
+    137
+  ],
+  "selected_score": [
+    114,
+    125
+  ],
+  "selected_seed": 449173288,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-23\\UTA_at_NYK\\simulation.mp4"
+}

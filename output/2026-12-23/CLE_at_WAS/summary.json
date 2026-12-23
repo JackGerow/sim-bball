@@ -1,0 +1,47 @@
+{
+  "game_id": "22600425",
+  "tip_est": "2026-12-23 19:00:00",
+  "arena": "Capital One Arena, Washington",
+  "away": {
+    "abbrev": "CLE",
+    "city": "Cleveland",
+    "name": "Cavaliers",
+    "ortg": 113.4,
+    "drtg": 116.0,
+    "pace": 100.1
+  },
+  "home": {
+    "abbrev": "WAS",
+    "city": "Washington",
+    "name": "Wizards",
+    "ortg": 109.1,
+    "drtg": 113.2,
+    "pace": 99.0
+  },
+  "sims": 10000,
+  "home_win_prob": 0.364,
+  "mean_score": [
+    117.1,
+    111.5
+  ],
+  "median_score": [
+    117,
+    111
+  ],
+  "p10_score": [
+    101,
+    96
+  ],
+  "p90_score": [
+    133,
+    127
+  ],
+  "selected_score": [
+    112,
+    109
+  ],
+  "selected_seed": 654385410,
+  "mode_count": 23,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-23\\CLE_at_WAS\\simulation.mp4"
+}

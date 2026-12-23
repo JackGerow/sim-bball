@@ -1,0 +1,47 @@
+{
+  "game_id": "22600435",
+  "tip_est": "2026-12-23 22:00:00",
+  "arena": "Crypto.com Arena, Los Angeles",
+  "away": {
+    "abbrev": "DEN",
+    "city": "Denver",
+    "name": "Nuggets",
+    "ortg": 113.6,
+    "drtg": 111.4,
+    "pace": 101.6
+  },
+  "home": {
+    "abbrev": "LAL",
+    "city": "Los Angeles",
+    "name": "Lakers",
+    "ortg": 115.2,
+    "drtg": 110.5,
+    "pace": 99.8
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5308,
+  "mean_score": [
+    115.9,
+    117.2
+  ],
+  "median_score": [
+    116,
+    117
+  ],
+  "p10_score": [
+    100,
+    101
+  ],
+  "p90_score": [
+    132,
+    133
+  ],
+  "selected_score": [
+    113,
+    117
+  ],
+  "selected_seed": 1470340080,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-23\\DEN_at_LAL\\simulation.mp4"
+}

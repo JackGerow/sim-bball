@@ -1,0 +1,47 @@
+{
+  "game_id": "22600437",
+  "tip_est": "2026-12-23 22:30:00",
+  "arena": "Intuit Dome, Inglewood",
+  "away": {
+    "abbrev": "GSW",
+    "city": "Golden State",
+    "name": "Warriors",
+    "ortg": 113.3,
+    "drtg": 115.2,
+    "pace": 100.4
+  },
+  "home": {
+    "abbrev": "LAC",
+    "city": "LA",
+    "name": "Clippers",
+    "ortg": 105.7,
+    "drtg": 114.5,
+    "pace": 100.5
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5919,
+  "mean_score": [
+    112.8,
+    116.6
+  ],
+  "median_score": [
+    113,
+    116
+  ],
+  "p10_score": [
+    97,
+    101
+  ],
+  "p90_score": [
+    129,
+    132
+  ],
+  "selected_score": [
+    114,
+    112
+  ],
+  "selected_seed": 108257644,
+  "mode_count": 19,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-23\\GSW_at_LAC\\simulation.mp4"
+}

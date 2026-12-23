@@ -1,0 +1,47 @@
+{
+  "game_id": "22600424",
+  "tip_est": "2026-12-23 19:00:00",
+  "arena": "Kia Center, Orlando",
+  "away": {
+    "abbrev": "CHA",
+    "city": "Charlotte",
+    "name": "Hornets",
+    "ortg": 112.0,
+    "drtg": 112.0,
+    "pace": 95.5
+  },
+  "home": {
+    "abbrev": "ORL",
+    "city": "Orlando",
+    "name": "Magic",
+    "ortg": 114.0,
+    "drtg": 108.5,
+    "pace": 97.6
+  },
+  "sims": 10000,
+  "home_win_prob": 0.6005,
+  "mean_score": [
+    105.4,
+    109.6
+  ],
+  "median_score": [
+    105,
+    110
+  ],
+  "p10_score": [
+    90,
+    94
+  ],
+  "p90_score": [
+    122,
+    125
+  ],
+  "selected_score": [
+    103,
+    110
+  ],
+  "selected_seed": 772564422,
+  "mode_count": 21,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-23\\CHA_at_ORL\\simulation.mp4"
+}

@@ -1,0 +1,47 @@
+{
+  "game_id": "22600430",
+  "tip_est": "2026-12-23 19:30:00",
+  "arena": "Xfinity Mobile Arena, Philadelphia",
+  "away": {
+    "abbrev": "HOU",
+    "city": "Houston",
+    "name": "Rockets",
+    "ortg": 117.2,
+    "drtg": 110.0,
+    "pace": 99.7
+  },
+  "home": {
+    "abbrev": "PHI",
+    "city": "Philadelphia",
+    "name": "76ers",
+    "ortg": 111.2,
+    "drtg": 114.7,
+    "pace": 97.1
+  },
+  "sims": 10000,
+  "home_win_prob": 0.5428,
+  "mean_score": [
+    109.6,
+    111.1
+  ],
+  "median_score": [
+    109,
+    111
+  ],
+  "p10_score": [
+    94,
+    95
+  ],
+  "p90_score": [
+    125,
+    127
+  ],
+  "selected_score": [
+    111,
+    113
+  ],
+  "selected_seed": 458582726,
+  "mode_count": 21,
+  "criterion": "final score that occurred most often; the filmed game is one of the simulations that ended on that score",
+  "video": "output\\2026-12-23\\HOU_at_PHI\\simulation.mp4"
+}
